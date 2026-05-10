@@ -1,0 +1,2685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD: Magpie × WizarPOS × USSC Philippines Acceptance Platform — Interactive PRD</title>
+<style>
+:root{
+  --clay:#D97757;
+  --slate:#141413;
+  --ivory:#FAF9F5;
+  --oat:#E3DACC;
+  --white:#FFFFFF;
+  --gray-100:#F0EEE6;
+  --gray-300:#D1CFC5;
+  --gray-500:#87867F;
+  --gray-700:#3D3D3A;
+  --success:#788C5D;
+  --warning:#C78E3F;
+  --danger:#B04A4A;
+  --info:#5C7CA3;
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:24px;
+  --sp-6:32px;
+  --sp-7:48px;
+  --sp-8:64px;
+  --r-xs:4px;
+  --r-sm:8px;
+  --r-md:12px;
+  --r-lg:20px;
+  --shadow-sm:0 1px 2px rgba(20,20,19,.06);
+  --shadow-md:0 4px 10px rgba(20,20,19,.08);
+  --shadow-lg:0 12px 28px rgba(20,20,19,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ivory)}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--ivory);color:var(--slate);font-size:16px;line-height:1.55;font-weight:430;text-rendering:optimizeLegibility}
+.wrap{max-width:1160px;margin:0 auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--ivory) 0%,#f6f1e8 64%,var(--oat) 100%);color:var(--slate);padding:var(--sp-8) var(--sp-5) var(--sp-7);border-bottom:1px solid rgba(20,20,19,.12)}
+.hero:before{content:"";position:absolute;inset:auto -9rem -14rem auto;width:34rem;height:34rem;border-radius:999px;background:rgba(217,119,87,.16);filter:blur(8px)}
+.hero:after{content:"";position:absolute;left:-11rem;top:-13rem;width:30rem;height:30rem;border-radius:999px;background:rgba(92,124,163,.10);filter:blur(4px)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-flex;gap:var(--sp-2);align-items:center;border:1px solid rgba(20,20,19,.14);border-radius:999px;background:rgba(255,255,255,.58);box-shadow:var(--shadow-sm);padding:7px 12px;color:var(--gray-700);font-size:12px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:1.1;font-weight:500;letter-spacing:-.055em;max-width:980px;margin:var(--sp-5) 0 var(--sp-5)}
+.hero p{font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--gray-700);max-width:840px;margin:0;font-weight:430}
+.meta{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-6)}
+.pill{display:inline-flex;align-items:center;border:1px solid rgba(20,20,19,.12);background:rgba(255,255,255,.66);border-radius:999px;padding:8px 12px;color:var(--gray-700);font-size:14px;line-height:1.5;box-shadow:var(--shadow-sm)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.88);border-bottom:1px solid rgba(20,20,19,.10);backdrop-filter:blur(18px)}
+.nav .wrap{display:flex;gap:var(--sp-2);overflow:auto;padding:10px var(--sp-5)}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--gray-700);font-size:14px;line-height:1.5;font-weight:500;padding:8px 12px;border-radius:var(--r-sm);transition:background .16s ease,color .16s ease,transform .16s ease}
+.nav a:hover{background:var(--white);color:var(--slate);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+section{padding:var(--sp-7) var(--sp-5)}
+section:nth-of-type(even){background:rgba(240,238,230,.42)}
+.section-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--sp-5);align-items:start;margin-bottom:var(--sp-5)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:32px;border:1px solid rgba(20,20,19,.12);border-radius:999px;background:var(--white);box-shadow:var(--shadow-sm);color:var(--clay);font-size:12px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+h2{font-size:clamp(28px,3vw,42px);line-height:1.2;font-weight:500;letter-spacing:-.035em;margin:0;color:var(--slate)}
+.lede{color:var(--gray-700);font-size:16px;line-height:1.55;max-width:860px;margin:var(--sp-2) 0 0;font-weight:430}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-4)}
+.stat,.card,.step,.mile,.callout,.table-wrap,.full-prd{background:var(--white);border:1px solid rgba(20,20,19,.12);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.stat{grid-column:span 4;padding:var(--sp-5);transition:transform .16s ease,box-shadow .16s ease}
+.stat:hover,.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat .label{font-size:12px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500)}
+.stat .value{font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-.04em;margin:var(--sp-4) 0 var(--sp-2);color:var(--slate)}
+.stat .note{font-size:14px;line-height:1.5;color:var(--gray-700)}
+.card{padding:var(--sp-5)}
+.card h3,.callout h3,.mile h3{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.025em;color:var(--slate);margin:0 0 var(--sp-2)}
+.card p,.callout p,.mile p{margin:0;color:var(--gray-700);font-size:16px;line-height:1.55}
+.module{grid-column:span 6;position:relative;overflow:hidden}
+.module:before{content:"";display:block;width:36px;height:4px;background:var(--clay);border-radius:999px;margin-bottom:var(--sp-4)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-3);align-items:stretch}
+.step{position:relative;min-height:140px;padding:var(--sp-5)}
+.step:not(:last-child):after{content:"→";position:absolute;right:-15px;top:48%;z-index:2;color:var(--clay);font-weight:500;background:var(--ivory);border:1px solid rgba(20,20,19,.08);width:26px;height:26px;border-radius:999px;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.step b{display:block;color:var(--slate);font-size:14px;line-height:1.5;font-weight:500;margin-bottom:var(--sp-2)}
+.step span{display:block;color:var(--gray-700);font-size:14px;line-height:1.5}
+.timeline{display:grid;gap:var(--sp-3);position:relative}
+.mile{display:grid;grid-template-columns:112px 1fr;gap:var(--sp-4);padding:var(--sp-4);align-items:start}
+.mile .week{color:var(--clay);font-size:12px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-5)}
+.callout{padding:var(--sp-5);background:linear-gradient(135deg,var(--white),#fbf6ef)}
+.bar{height:12px;border-radius:999px;background:var(--gray-100);overflow:hidden;margin:var(--sp-4) 0 var(--sp-3);border:1px solid rgba(20,20,19,.08)}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--clay),var(--warning))}
+.toolbar{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin:0 0 var(--sp-4)}
+input,select{border:1px solid var(--gray-300);background:var(--white);border-radius:var(--r-sm);padding:10px 12px;font:inherit;color:var(--slate);box-shadow:var(--shadow-sm);outline:none}
+input:focus,select:focus{border-color:var(--clay);box-shadow:0 0 0 3px rgba(217,119,87,.18)}
+input{min-width:min(100%,360px);flex:1}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;background:var(--white)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--gray-100);text-align:left;vertical-align:top}
+th{font-size:12px;line-height:1.4;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-500);background:#fbfaf7;position:sticky;top:0;z-index:1}
+tr:hover td{background:#fdf9f3}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-weight:500;font-size:12px;line-height:1.4;border:1px solid transparent}
+.P0{background:rgba(176,74,74,.12);color:var(--danger);border-color:rgba(176,74,74,.18)}
+.P1{background:rgba(199,142,63,.15);color:#8a5d20;border-color:rgba(199,142,63,.22)}
+.P2{background:rgba(120,140,93,.15);color:var(--success);border-color:rgba(120,140,93,.22)}
+.full-prd{padding:var(--sp-6);overflow:hidden}
+.full-prd h1{display:none}
+.full-prd h2{font-size:32px;line-height:1.2;font-weight:500;letter-spacing:-.035em;margin:var(--sp-7) 0 var(--sp-4);border-top:1px solid var(--gray-100);padding-top:var(--sp-6)}
+.full-prd h2:first-of-type{margin-top:0;border-top:none;padding-top:0}
+.full-prd h3{font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-.025em;margin:var(--sp-5) 0 var(--sp-3)}
+.full-prd h4{font-size:18px;line-height:1.3;font-weight:500;margin:var(--sp-4) 0 var(--sp-2)}
+.full-prd p,.full-prd li{color:var(--gray-700)}
+.full-prd a{color:var(--info)}
+.full-prd pre{background:var(--slate);color:var(--ivory);border-radius:var(--r-md);padding:var(--sp-5);overflow:auto;box-shadow:var(--shadow-md)}
+.full-prd code{background:var(--gray-100);border-radius:var(--r-xs);padding:1px 5px;color:var(--gray-700)}
+.full-prd pre code{background:transparent;color:inherit;padding:0}
+.full-prd hr{border:0;border-top:1px solid var(--gray-100);margin:var(--sp-6) 0}
+.budget-amount{font-size:42px;line-height:1.1;font-weight:500;letter-spacing:-.05em;color:var(--slate)}
+footer{padding:var(--sp-6) var(--sp-5) var(--sp-8);color:var(--gray-500);font-size:14px;line-height:1.5;background:var(--ivory)}
+footer .wrap{border-top:1px solid rgba(20,20,19,.12);padding-top:var(--sp-5)}
+@media (max-width:900px){
+  .hero{padding:var(--sp-7) var(--sp-4) var(--sp-6)}
+  section{padding:var(--sp-6) var(--sp-4)}
+  .stat,.module{grid-column:span 12}
+  .section-head{grid-template-columns:1fr;gap:var(--sp-3)}
+  .flow{grid-template-columns:1fr}
+  .step:not(:last-child):after{content:"↓";right:22px;top:auto;bottom:-18px}
+  .money{grid-template-columns:1fr}
+  .mile{grid-template-columns:1fr;gap:var(--sp-2)}
+  .full-prd{padding:var(--sp-5)}
+}
+@media print{
+  .nav,.toolbar{display:none}
+  .hero{background:var(--ivory);color:var(--slate);border-bottom:1px solid var(--gray-300)}
+  body{background:white}
+  section{break-inside:avoid;background:white!important}
+  .stat,.card,.step,.mile,.callout,.table-wrap,.full-prd{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Birchline-styled PRD · v0.3</div>
+    <h1>Magpie × WizarPOS × USSC Philippines Acceptance Platform</h1>
+    <p>Magpie will build and operate a Philippine merchant acceptance platform for WizarPOS terminals and Android SoftPOS devices, enabling QR Ph, Visa card, cash sale recording, merchant cash deposit workflows, white-label deployment, device management, reconciliation, and certification with USSC and collection partners.</p>
+    <div class="meta">
+      <span class="pill">Prepared by Magpie</span>
+      <span class="pill">Market: Philippines</span>
+      <span class="pill">Entities: WizarPOS, Magpie, USSC</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="wrap">
+  <a href="#snapshot">Snapshot</a><a href="#platform">Platform</a><a href="#flow">End-to-end flow</a>
+  <a href="#timeline">Timeline</a><a href="#funding">Funding</a><a href="#requirements">Requirements</a>
+  <a href="#risks">Risks</a><a href="#full">Full PRD</a>
+</div></nav>
+
+<section id="snapshot"><div class="wrap">
+  <div class="section-head"><div class="num">01</div><div><h2>Executive snapshot</h2><p class="lede">Magpie will build and operate a Philippine merchant acceptance platform for WizarPOS terminals and Android SoftPOS devices, enabling QR Ph, Visa card, cash sale recording, merchant cash deposit workflows, white-label deployment, device management, reconciliation, and certification with USSC and collection partners.</p></div></div>
+  <div class="grid"><article class="stat"><div class="label">Funding ask</div><div class="value">USD 1.85M</div><div class="note">≈ PHP 111.0M @ 60:1</div></article><article class="stat"><div class="label">Phase 1 timeline</div><div class="value">44 weeks</div><div class="note">Pilot at weeks 38–42</div></article><article class="stat"><div class="label">Launch focus</div><div class="value">1 SKU · 1 acquirer</div><div class="note">Visa first, QR Ph via USSC</div></article><article class="stat"><div class="label">Requirements</div><div class="value">114 total</div><div class="note">99 P0 · 14 P1 · 1 P2</div></article><article class="stat"><div class="label">Scale design</div><div class="value">10M+ tx/mo</div><div class="note">25k+ SoftPOS devices</div></article><article class="stat"><div class="label">Pilot target</div><div class="value">500+ live tx</div><div class="note">99.5% reconciliation match rate</div></article></div>
+</div></section>
+
+<section id="platform"><div class="wrap">
+  <div class="section-head"><div class="num">02</div><div><h2>Product surfaces</h2><p class="lede">Four surfaces carry the product: the terminal app, mobile SoftPOS, cash collection workflows, and the backend/admin control plane.</p></div></div>
+  <div class="grid"><article class="card module"><h3>WizarPOS terminal</h3><p>Dedicated Android POS app with QR Ph, Visa/card, cash sales, deposit prep, receipts, remote config.</p></article><article class="card module"><h3>SoftPOS mobile</h3><p>Android NFC phones using a certified/compliant SoftPOS SDK/provider; supports attestation and remote disable.</p></article><article class="card module"><h3>Cash collection</h3><p>Merchant closes cash session, receives reference/barcode, deposits cash at USSC/7-Eleven/Palawan, then Magpie reconciles confirmation.</p></article><article class="card module"><h3>Admin platform</h3><p>System of record for merchants, devices, transactions, cash ledger, settlements, exceptions, audit logs.</p></article></div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+  <div class="section-head"><div class="num">03</div><div><h2>End-to-end acceptance flow</h2><p class="lede">A simplified path from customer action to partner confirmation, settlement, reconciliation, and exception handling.</p></div></div>
+  <div class="flow">
+    <div class="step"><b>Customer action</b><span>QR scan, card tap/insert, cash tender, or merchant deposit request.</span></div>
+    <div class="step"><b>Acceptance device</b><span>WizarPOS terminal or approved Android NFC SoftPOS phone.</span></div>
+    <div class="step"><b>Magpie platform</b><span>Orchestration, ledgers, adapters, device registry, brand config, audit logs.</span></div>
+    <div class="step"><b>USSC / partners</b><span>QR/card acquiring, MID/TID provisioning, deposit validation and confirmation.</span></div>
+    <div class="step"><b>Networks & reporting</b><span>QR Ph, Visa, collection partner settlement, reconciliation, exceptions.</span></div>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <div class="section-head"><div class="num">04</div><div><h2>44-week execution plan</h2><p class="lede">The critical path is specs and provider access → integrated build → certification freeze → UAT/L3/SoftPOS validation → pilot → commercial launch.</p></div></div>
+  <div class="timeline"><div class="mile"><div class="week">Weeks 0–3</div><div><h3>Mobilization</h3><p>Contracts, NDAs, governance, funding, regulatory assessment, device procurement.</p></div></div><div class="mile"><div class="week">Weeks 2–6</div><div><h3>Discovery &amp; design</h3><p>Final PRD/BRD, architecture, certification plan, regulatory matrix.</p></div></div><div class="mile"><div class="week">Weeks 4–10</div><div><h3>Technical PoC</h3><p>SDK, QR/card sandbox, SoftPOS SDK, deposit reference PoCs.</p></div></div><div class="mile"><div class="week">Weeks 8–30</div><div><h3>Build tracks</h3><p>Backend, WizarPOS app, SoftPOS app, admin portal, cash partner adapters.</p></div></div><div class="mile"><div class="week">Weeks 28–40</div><div><h3>Certification &amp; UAT</h3><p>USSC QR/card UAT, WizarPOS L3, SoftPOS validation, cash partner UAT.</p></div></div><div class="mile"><div class="week">Weeks 38–44</div><div><h3>Pilot &amp; launch</h3><p>Pilot KPIs, support handover, commercial go-live approval.</p></div></div></div>
+</div></section>
+
+<section id="funding"><div class="wrap">
+  <div class="section-head"><div class="num">05</div><div><h2>Funding and launch waves</h2><p class="lede">Recommended Phase 1 ask is USD 1.85M, approximately PHP 111.0M using a planning FX rate of PHP 60/USD.</p></div></div>
+  <div class="money">
+    <div class="callout"><h3>Budget recommendation</h3><p><strong class="budget-amount">USD 1.85M</strong><br>Recommended Phase 1 budget, including USD 220k contingency.</p><div class="bar"><span style="width:88%"></span></div><p>Core build subtotal: USD 1.63M</p></div>
+    <div class="callout"><h3>Launch sequencing</h3><p><strong>Wave 1:</strong> QR Ph, cash sale, white-label app, TMS, admin portal.<br><strong>Wave 2:</strong> Visa/card after L3 and USSC signoff.<br><strong>Wave 3:</strong> Merchant cash deposit and first external cash partner pilot.<br><strong>Wave 4:</strong> SoftPOS pilot and controlled rollout.</p></div>
+  </div>
+</div></section>
+
+<section id="requirements"><div class="wrap">
+  <div class="section-head"><div class="num">06</div><div><h2>Requirement explorer</h2><p class="lede">Filter the 114 extracted functional requirements by priority, area, or keyword.</p></div></div>
+  <div class="toolbar">
+    <input id="q" placeholder="Search requirements, e.g. idempotency, remote disable, cash ledger">
+    <select id="priority"><option value="">All priorities</option><option>P0</option><option>P1</option><option>P2</option></select>
+    <select id="area"><option value="">All areas</option><option>Card Acceptance</option><option>Cash Sale</option><option>Collection Partner</option><option>Device Management</option><option>Merchant Cash Deposit</option><option>Onboarding</option><option>QR Ph</option><option>SoftPOS</option><option>White-label</option><option>WizarPOS App</option></select>
+  </div>
+  <div class="table-wrap"><table id="reqTable"><thead><tr><th>ID</th><th>Area</th><th>Requirement</th><th>Priority</th></tr></thead><tbody><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-01</strong></td><td>Onboarding</td><td>Create merchant legal entity, store, branch, and terminal records.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-02</strong></td><td>Onboarding</td><td>Support merchant, agent, branch, and white-label partner profiles.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-03</strong></td><td>Onboarding</td><td>Store USSC MID, TID, QR Ph merchant identifiers, settlement account, MCC, city, and receipt details.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-04</strong></td><td>Onboarding</td><td>Store merchant cash deposit partner configuration, fees, limits, cut-off times, and settlement rules.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-05</strong></td><td>Onboarding</td><td>Bind WizarPOS serial number to merchant, branch, and terminal profile.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-06</strong></td><td>Onboarding</td><td>Bind SoftPOS mobile device to merchant user and device profile.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-07</strong></td><td>Onboarding</td><td>Activate terminal using activation code, QR activation, or admin approval.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-08</strong></td><td>Onboarding</td><td>Support suspend, reactivate, transfer, and retire states for merchants, agents, and devices.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P0"><td><strong>ONB-09</strong></td><td>Onboarding</td><td>Maintain full audit trail of onboarding, configuration, and status changes.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Onboarding" data-priority="P1"><td><strong>ONB-10</strong></td><td>Onboarding</td><td>Support bulk terminal import and batch assignment.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Onboarding" data-priority="P2"><td><strong>ONB-11</strong></td><td>Onboarding</td><td>Support merchant self-service onboarding.</td><td><span class="badge P2">P2</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-01</strong></td><td>WizarPOS App</td><td>App must run on the selected WizarPOS Android terminal SKU.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-02</strong></td><td>WizarPOS App</td><td>App must support amount entry, reference entry, and payment rail selection.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-03</strong></td><td>WizarPOS App</td><td>App must support QR Ph, card, cash sale, and merchant cash deposit preparation.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-04</strong></td><td>WizarPOS App</td><td>App must support cashier login or terminal-mode operation.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-05</strong></td><td>WizarPOS App</td><td>App must support supervisor approval for sensitive actions.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-06</strong></td><td>WizarPOS App</td><td>App must print customer and merchant receipts.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-07</strong></td><td>WizarPOS App</td><td>App must support duplicate receipt printing with access control.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-08</strong></td><td>WizarPOS App</td><td>App must support end-of-day summary by terminal, cashier, branch, and payment rail.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-09</strong></td><td>WizarPOS App</td><td>App must mask sensitive card, customer, and account data.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-10</strong></td><td>WizarPOS App</td><td>App must recover from restart, battery loss, and network timeout through backend inquiry.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P0"><td><strong>POS-11</strong></td><td>WizarPOS App</td><td>App must support remote configuration updates.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="WizarPOS App" data-priority="P1"><td><strong>POS-12</strong></td><td>WizarPOS App</td><td>App must support English initially and Filipino localization as a future configuration.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-01</strong></td><td>QR Ph</td><td>Cashier enters amount and selects QR Ph.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-02</strong></td><td>QR Ph</td><td>App requests dynamic QR from Magpie backend or USSC.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-03</strong></td><td>QR Ph</td><td>QR screen shows amount, merchant name, expiry timer, and cancel option.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-04</strong></td><td>QR Ph</td><td>Payment confirmation must come from USSC callback, status inquiry, or verified settlement event.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-05</strong></td><td>QR Ph</td><td>App must handle paid, expired, canceled, failed, and uncertain states.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-06</strong></td><td>QR Ph</td><td>Backend must use idempotency keys and duplicate detection.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-07</strong></td><td>QR Ph</td><td>Receipt must print only after confirmed payment.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-08</strong></td><td>QR Ph</td><td>QR Ph transactions must reconcile against USSC reports.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P0"><td><strong>QR-09</strong></td><td>QR Ph</td><td>App must support transaction inquiry after network loss.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="QR Ph" data-priority="P1"><td><strong>QR-10</strong></td><td>QR Ph</td><td>Refund or cancellation must follow USSC rules and API availability.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-01</strong></td><td>Card Acceptance</td><td>Cashier enters amount and selects Card.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-02</strong></td><td>Card Acceptance</td><td>App invokes WizarPOS SDK/payment APIs for card read and EMV processing.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-03</strong></td><td>Card Acceptance</td><td>App supports Visa chip and contactless transactions in Phase 1.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P1"><td><strong>CARD-04</strong></td><td>Card Acceptance</td><td>App supports magstripe only if USSC and scheme rules permit.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-05</strong></td><td>Card Acceptance</td><td>App supports PIN and CVM handling based on approved kernel and acquirer configuration.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-06</strong></td><td>Card Acceptance</td><td>Backend or app transmits authorization request to USSC host.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-07</strong></td><td>Card Acceptance</td><td>App handles approval, decline, timeout, reversal, and duplicate response.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-08</strong></td><td>Card Acceptance</td><td>App generates reversal or advice when transaction outcome is uncertain.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-09</strong></td><td>Card Acceptance</td><td>Platform stores only permitted masked card and transaction references.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-10</strong></td><td>Card Acceptance</td><td>App prints receipts compliant with USSC and scheme requirements.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P0"><td><strong>CARD-11</strong></td><td>Card Acceptance</td><td>App supports void before settlement.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Card Acceptance" data-priority="P1"><td><strong>CARD-12</strong></td><td>Card Acceptance</td><td>App supports refund after settlement, subject to USSC rules.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Card Acceptance" data-priority="P1"><td><strong>CARD-13</strong></td><td>Card Acceptance</td><td>Platform architecture supports future schemes through scheme abstraction.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-01</strong></td><td>SoftPOS</td><td>SoftPOS app must run on approved Android NFC mobile phones.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-02</strong></td><td>SoftPOS</td><td>App must check device eligibility before payment acceptance.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-03</strong></td><td>SoftPOS</td><td>App must bind merchant user, merchant account, and mobile device.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-04</strong></td><td>SoftPOS</td><td>App must integrate with a compliant third-party SoftPOS SDK/provider.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-05</strong></td><td>SoftPOS</td><td>App must support Visa contactless acceptance in Phase 1.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P1"><td><strong>SOFT-06</strong></td><td>SoftPOS</td><td>App must support QR Ph as an optional module if enabled.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="SoftPOS" data-priority="P1"><td><strong>SOFT-07</strong></td><td>SoftPOS</td><td>App must support cash recording as an optional module if enabled.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-08</strong></td><td>SoftPOS</td><td>App must block rooted, tampered, emulator, unsupported, or high-risk devices.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-09</strong></td><td>SoftPOS</td><td>App must enforce app version, OS version, and security policy.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-10</strong></td><td>SoftPOS</td><td>App must support digital receipt by SMS, email, QR, or share link.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-11</strong></td><td>SoftPOS</td><td>App must support remote disable and device unbinding.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="SoftPOS" data-priority="P1"><td><strong>SOFT-12</strong></td><td>SoftPOS</td><td>App must support geolocation policy if required.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="SoftPOS" data-priority="P0"><td><strong>SOFT-13</strong></td><td>SoftPOS</td><td>SoftPOS certification evidence must be managed separately from WizarPOS L3 evidence.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-01</strong></td><td>Cash Sale</td><td>Cashier selects Cash Sale and enters amount.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-02</strong></td><td>Cash Sale</td><td>App calculates amount tendered and change due.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-03</strong></td><td>Cash Sale</td><td>App records cash sale in backend transaction ledger.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-04</strong></td><td>Cash Sale</td><td>App prints receipt after cashier confirms cash received.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-05</strong></td><td>Cash Sale</td><td>App supports cashier cash drawer session open and close.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-06</strong></td><td>Cash Sale</td><td>App supports daily cash count, expected cash, actual cash, over/short, and supervisor signoff.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-07</strong></td><td>Cash Sale</td><td>Cash sale must not trigger acquirer authorization or QR confirmation.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-08</strong></td><td>Cash Sale</td><td>Cash sales must be included in merchant reports but excluded from acquirer settlement.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P0"><td><strong>CASH-09</strong></td><td>Cash Sale</td><td>Cash sale void must be supervisor-controlled and fully audited.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Cash Sale" data-priority="P1"><td><strong>CASH-10</strong></td><td>Cash Sale</td><td>Offline cash sale recording may be allowed with risk controls and later sync.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-01</strong></td><td>Merchant Cash Deposit</td><td>Merchant can close a cash session from the POS or admin portal.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-02</strong></td><td>Merchant Cash Deposit</td><td>Platform calculates expected cash balance from recorded cash sales, voids, refunds, and adjustments.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-03</strong></td><td>Merchant Cash Deposit</td><td>Merchant can create a cash deposit instruction for a selected collection partner.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-04</strong></td><td>Merchant Cash Deposit</td><td>Platform generates a unique deposit reference number, barcode, or QR code for the merchant deposit.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-05</strong></td><td>Merchant Cash Deposit</td><td>Deposit reference must include merchant, branch, expected amount, expiry, collection partner, and validation rules.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-06</strong></td><td>Merchant Cash Deposit</td><td>Merchant presents the deposit reference at USSC, 7-Eleven, Palawan, or another approved collection partner.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-07</strong></td><td>Merchant Cash Deposit</td><td>Collection partner validates the deposit reference before accepting cash.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-08</strong></td><td>Merchant Cash Deposit</td><td>Collection partner accepts the physical cash and sends Magpie a deposit confirmation through API callback, webhook, secure file, or batch report.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-09</strong></td><td>Merchant Cash Deposit</td><td>Magpie updates the deposit status to deposited only after receiving a valid partner confirmation.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-10</strong></td><td>Merchant Cash Deposit</td><td>Platform reconciles the confirmed deposit amount against the expected cash amount.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-11</strong></td><td>Merchant Cash Deposit</td><td>Platform must support partial deposit, exact deposit, excess deposit, and short deposit handling based on partner rules.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-12</strong></td><td>Merchant Cash Deposit</td><td>Platform must support expired, canceled, pending, deposited, partially deposited, over-deposited, short-deposited, and exception states.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-13</strong></td><td>Merchant Cash Deposit</td><td>Duplicate partner confirmations must not create duplicate deposits.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-14</strong></td><td>Merchant Cash Deposit</td><td>Partner fees, collection charges, and commissions must be configurable.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-15</strong></td><td>Merchant Cash Deposit</td><td>Merchant and Magpie finance users must be able to view deposit confirmation, reference number, partner branch, timestamp, and reconciliation status.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P0"><td><strong>DEP-16</strong></td><td>Merchant Cash Deposit</td><td>Failed, delayed, mismatched, or missing deposit confirmations must enter an exception queue.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Merchant Cash Deposit" data-priority="P1"><td><strong>DEP-17</strong></td><td>Merchant Cash Deposit</td><td>Merchant cash deposit schedules must be configurable by merchant, branch, brand, or partner.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-01</strong></td><td>Collection Partner</td><td>Backend can create deposit references or barcodes for merchant cash deposits.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-02</strong></td><td>Collection Partner</td><td>Collection partner can validate a deposit reference before accepting cash.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-03</strong></td><td>Collection Partner</td><td>Collection partner can reject invalid, expired, canceled, duplicate, or already-paid deposit references.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-04</strong></td><td>Collection Partner</td><td>Collection partner confirmation must update Magpie deposit status.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-05</strong></td><td>Collection Partner</td><td>Real-time API/webhook confirmation is preferred; secure batch confirmation must be supported if partner does not provide real-time API.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-06</strong></td><td>Collection Partner</td><td>Partner confirmation must include deposit reference, merchant identifier, amount received, partner branch/location, timestamp, partner transaction ID, and status.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-07</strong></td><td>Collection Partner</td><td>Partner settlement files must reconcile against Magpie&#x27;s merchant cash deposit ledger.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-08</strong></td><td>Collection Partner</td><td>Duplicate partner confirmations must be idempotently ignored or linked to the original deposit confirmation.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-09</strong></td><td>Collection Partner</td><td>Partner fees and commissions must be configurable by partner and merchant program.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P0"><td><strong>COL-10</strong></td><td>Collection Partner</td><td>USSC cash collection integration is first priority.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Collection Partner" data-priority="P1"><td><strong>COL-11</strong></td><td>Collection Partner</td><td>7-Eleven and Palawan integrations are Phase 1 target collection integrations subject to signed technical access.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-01</strong></td><td>White-label</td><td>Support configurable brand name, logo, color palette, splash screen, and app text.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-02</strong></td><td>White-label</td><td>Receipt header, footer, and support details must be configurable by brand and merchant.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-03</strong></td><td>White-label</td><td>Feature flags must control QR, card, cash, merchant cash deposit, SoftPOS, refunds, and supervisor approval.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-04</strong></td><td>White-label</td><td>Brand configuration must be signed, versioned, and remotely managed.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-05</strong></td><td>White-label</td><td>Brand changes must not alter certified payment logic.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P0"><td><strong>WL-06</strong></td><td>White-label</td><td>One app binary should support multiple brands where certification permits.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="White-label" data-priority="P1"><td><strong>WL-07</strong></td><td>White-label</td><td>Per-brand APKs require change request and certification impact assessment.</td><td><span class="badge P1">P1</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-01</strong></td><td>Device Management</td><td>Maintain inventory by serial number, model, firmware, app version, merchant assignment, and status.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-02</strong></td><td>Device Management</td><td>Deploy app updates to pilot, UAT, production, and rollback groups.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-03</strong></td><td>Device Management</td><td>Force critical app updates and block outdated app versions.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-04</strong></td><td>Device Management</td><td>Push remote configuration by merchant, brand, terminal group, or partner.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-05</strong></td><td>Device Management</td><td>View online/offline heartbeat, last transaction, firmware, and error state.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-06</strong></td><td>Device Management</td><td>Remotely deactivate lost, stolen, compromised, or retired devices.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-07</strong></td><td>Device Management</td><td>Support app rollback procedure.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-08</strong></td><td>Device Management</td><td>Integrate or operationally align with WizarPOS WizarView or equivalent TMS.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P0"><td><strong>TMS-09</strong></td><td>Device Management</td><td>Manage SoftPOS device eligibility, attestation, OS version, app version, and risk status.</td><td><span class="badge P0">P0</span></td></tr><tr data-area="Device Management" data-priority="P1"><td><strong>TMS-10</strong></td><td>Device Management</td><td>Support remote log upload with sensitive-data redaction.</td><td><span class="badge P1">P1</span></td></tr></tbody></table></div>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <div class="section-head"><div class="num">07</div><div><h2>Top delivery risks</h2><p class="lede">The main risks are external dependency timing, certification complexity, regulatory model clarity, and avoiding custom per-brand certified logic.</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td><strong>USSC specs delayed</strong></td><td>Blocks QR/card build and certification</td><td>Secure technical workshop and sandbox before major build spend.</td></tr><tr><td><strong>Cash partner agreements delayed</strong></td><td>Delays 7-Eleven/Palawan launch</td><td>Launch USSC first; keep partner adapters modular.</td></tr><tr><td><strong>SoftPOS certification complexity</strong></td><td>Delays mobile launch</td><td>Use proven SoftPOS SDK/provider.</td></tr><tr><td><strong>Regulatory ambiguity</strong></td><td>Merchant cash deposit launch risk</td><td>Complete role/responsibility matrix before production.</td></tr><tr><td><strong>White-label custom code</strong></td><td>QA and certification burden</td><td>Use server-driven branding and feature flags.</td></tr></tbody></table></div>
+</div></section>
+
+<section id="full"><div class="wrap">
+  <div class="section-head"><div class="num">08</div><div><h2>Full PRD</h2><p class="lede">The complete original PRD content is preserved below with improved typography and table styling.</p></div></div>
+  <article class="full-prd"><h1>PRD: Magpie × WizarPOS × USSC Philippines Acceptance Platform</h1>
+<p><strong>Version:</strong> v0.3<br />
+<strong>Prepared for:</strong> Funding, partner alignment, product planning, and implementation scoping<br />
+<strong>Prepared by:</strong> Magpie<br />
+<strong>Market:</strong> Philippines<br />
+<strong>Primary entities:</strong> WizarPOS, Magpie, USSC<br />
+<strong>Product scope:</strong> POS device payments, QR Ph, card acceptance, merchant cash acceptance, scheduled merchant cash deposit through collection partners, white-label POS app, SoftPOS app, terminal/device management, and L3 certification</p>
+<hr />
+<h2>1. Executive Summary</h2>
+<p>Magpie will build and operate a Philippine merchant acceptance platform for WizarPOS terminals and Android SoftPOS devices, enabling QR Ph, Visa card, cash sale recording, merchant cash deposit workflows, white-label deployment, device management, reconciliation, and certification with USSC and collection partners.</p>
+<hr />
+<h2>2. Business Context</h2>
+<p>WizarPOS is a POS device supplier from China that wants a strong market presence in the Philippines.</p>
+<p>Magpie will help localize and commercialize the WizarPOS proposition by providing the payment application, integration layer, certification support, white-labeling framework, terminal management, and operating platform.</p>
+<p>USSC will act as the acquirer and local financial partner for QR Ph and Visa/card acceptance, and may also support cash-related services depending on commercial structure.</p>
+<p>The Philippines remains a mixed payment market where digital acceptance is growing, but cash remains highly relevant. A strong product should therefore support both digital and cash-based use cases.</p>
+<hr />
+<h2>3. Entities and Roles</h2>
+<table>
+<thead>
+<tr>
+  <th>Entity</th>
+  <th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>WizarPOS</strong></td>
+  <td>Supplier of Android POS terminals, device SDKs, EMV capabilities, printer/card/NFC APIs, firmware support, terminal management tools, and device-level support.</td>
+</tr>
+<tr>
+  <td><strong>Magpie</strong></td>
+  <td>Payment facilitator, integrator, application builder, platform operator, certification coordinator, white-label product owner, terminal management operator, and reconciliation platform owner.</td>
+</tr>
+<tr>
+  <td><strong>USSC</strong></td>
+  <td>Acquirer of QR Ph and Visa/card transactions; provider of merchant acquiring services, test environments, settlement files, certification support, and potential merchant cash deposit or cash-drop services.</td>
+</tr>
+<tr>
+  <td><strong>7-Eleven</strong></td>
+  <td>Target cash collection partner where merchants may deposit cash previously recorded in the POS, subject to commercial, legal, settlement, and API agreement.</td>
+</tr>
+<tr>
+  <td><strong>Palawan Pawnshop / PalawanPay</strong></td>
+  <td>Target cash collection partner where merchants may deposit cash previously recorded in the POS, subject to commercial, legal, settlement, and API agreement.</td>
+</tr>
+<tr>
+  <td><strong>Merchants</strong></td>
+  <td>Businesses accepting QR, card, cash, and SoftPOS payments. For cash payments, merchants record cash received in the POS and later deposit the cash at an approved collection partner.</td>
+</tr>
+<tr>
+  <td><strong>Cash collection partners / branches</strong></td>
+  <td>Locations such as USSC, 7-Eleven, and Palawan Pawnshop that receive physical merchant cash deposits and notify Magpie once the deposit is completed.</td>
+</tr>
+<tr>
+  <td><strong>White-label partners</strong></td>
+  <td>Brands that use the Magpie acceptance platform under their own branding.</td>
+</tr>
+<tr>
+  <td><strong>SoftPOS SDK / MPoC provider</strong></td>
+  <td>Recommended third-party provider for compliant SoftPOS acceptance on Android NFC phones.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Product Vision</h2>
+<p>Magpie will become the local acceptance platform for WizarPOS in the Philippines.</p>
+<p>The platform should allow a merchant, branch, or agent to use either:</p>
+<ol>
+<li>A <strong>dedicated WizarPOS Android POS terminal</strong>, or</li>
+<li>An <strong>Android mobile phone with SoftPOS capability</strong></li>
+</ol>
+<p>to accept and record payments through multiple rails.</p>
+<p>The platform should support:</p>
+<ul>
+<li>QR Ph payments</li>
+<li>Credit card payments</li>
+<li>Cash payments recorded in the POS</li>
+<li>Merchant cash deposit workflows</li>
+<li>Collection partner deposit confirmation workflows</li>
+<li>White-label branding</li>
+<li>Device and terminal management</li>
+<li>Settlement and reconciliation</li>
+<li>Certification and compliance operations</li>
+</ul>
+<p>The long-term vision is for Magpie to provide a reusable acceptance layer that can support multiple acquirers, schemes, partners, and white-label brands.</p>
+<hr />
+<h2>5. Product Objectives</h2>
+<h3>5.1 Business Objectives</h3>
+<ol>
+<li>Enable WizarPOS to enter and scale in the Philippine market.</li>
+<li>Position Magpie as the payment facilitator, technology integrator, and platform operator.</li>
+<li>Enable USSC acquiring for QR Ph and card payments.</li>
+<li>Support cash-heavy merchants by allowing them to record cash payments in the POS and reconcile those cash amounts against later deposits.</li>
+<li>Enable scheduled merchant cash deposits through collection partners such as USSC branches, 7-Eleven, Palawan Pawnshop, and other approved partners.</li>
+<li>Create a white-label POS application that can be skinned for different brands.</li>
+<li>Create a SoftPOS application for mobile phone-based card acceptance.</li>
+<li>Manage WizarPOS terminals and SoftPOS devices centrally.</li>
+<li>Complete L3 certification for the WizarPOS payment application.</li>
+<li>Build a foundation for future schemes, acquirers, and partner integrations.</li>
+</ol>
+<h3>5.2 Product Objectives</h3>
+<table>
+<thead>
+<tr>
+  <th>Objective</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Multi-rail acceptance</td>
+  <td>Support QR Ph, credit cards, cash sales, and merchant cash deposit flows.</td>
+</tr>
+<tr>
+  <td>WizarPOS enablement</td>
+  <td>Build a production-grade POS app for WizarPOS Android terminals.</td>
+</tr>
+<tr>
+  <td>SoftPOS enablement</td>
+  <td>Build a mobile phone SoftPOS app for contactless card acceptance.</td>
+</tr>
+<tr>
+  <td>White-label distribution</td>
+  <td>Allow multiple brands to use the same platform with different skins and configurations.</td>
+</tr>
+<tr>
+  <td>Terminal management</td>
+  <td>Manage terminal activation, configuration, app deployment, monitoring, and deactivation.</td>
+</tr>
+<tr>
+  <td>Reconciliation</td>
+  <td>Reconcile card, QR, cash, merchant cash deposit, partner, and settlement data.</td>
+</tr>
+<tr>
+  <td>Certification readiness</td>
+  <td>Design and build in a way that supports L3, acquirer testing, PCI, and SoftPOS validation.</td>
+</tr>
+<tr>
+  <td>Cash control</td>
+  <td>Support cash drawer sessions, expected cash ledger, scheduled merchant cash deposits, collection partner confirmations, cash settlement, and over/short reporting.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Phase 1 Scope</h2>
+<h3>6.1 In Scope</h3>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Phase 1 Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>WizarPOS app</strong></td>
+  <td>Android POS app for selected WizarPOS terminal SKU.</td>
+</tr>
+<tr>
+  <td><strong>QR Ph</strong></td>
+  <td>Dynamic QR Ph P2M acceptance through USSC.</td>
+</tr>
+<tr>
+  <td><strong>Credit card acceptance</strong></td>
+  <td>Visa card-present acceptance through USSC as the first card scheme.</td>
+</tr>
+<tr>
+  <td><strong>Cash acceptance</strong></td>
+  <td>Cash sale recording, receipt printing, cash session, cash close, expected cash balance, and over/short reporting.</td>
+</tr>
+<tr>
+  <td><strong>Merchant cash deposit</strong></td>
+  <td>Scheduled process where the merchant deposits accumulated cash at an approved collection partner and Magpie receives confirmation that the deposit was completed.</td>
+</tr>
+<tr>
+  <td><strong>Cash collection partners</strong></td>
+  <td>USSC as first collection partner; 7-Eleven and Palawan as target collection partners subject to commercial, operational, and technical agreement.</td>
+</tr>
+<tr>
+  <td><strong>White-labeling</strong></td>
+  <td>Skinnable app with configurable brand, colors, logo, receipts, support details, and feature flags.</td>
+</tr>
+<tr>
+  <td><strong>SoftPOS</strong></td>
+  <td>Android mobile phone SoftPOS app using a certified or compliant SoftPOS SDK/provider.</td>
+</tr>
+<tr>
+  <td><strong>Terminal management</strong></td>
+  <td>Device enrollment, configuration, app version management, remote disable, monitoring, and reporting.</td>
+</tr>
+<tr>
+  <td><strong>Device management</strong></td>
+  <td>Management of both WizarPOS terminals and mobile SoftPOS devices.</td>
+</tr>
+<tr>
+  <td><strong>Admin portal</strong></td>
+  <td>Portal for merchants, agents, terminals, transactions, cash ledger, reconciliation, and support.</td>
+</tr>
+<tr>
+  <td><strong>Certification</strong></td>
+  <td>L3 certification for WizarPOS app, USSC UAT, QR Ph testing, SoftPOS validation, and security testing.</td>
+</tr>
+<tr>
+  <td><strong>Reconciliation</strong></td>
+  <td>QR, card, cash, merchant cash deposit, cash drop, and partner settlement reconciliation.</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Out of Scope for Phase 1</h3>
+<p>The following are not included in Phase 1 unless separately funded and approved:</p>
+<ol>
+<li>Multiple WizarPOS terminal SKUs.</li>
+<li>Multiple acquirers.</li>
+<li>Mastercard, JCB, UnionPay, Amex, BancNet, or other schemes beyond the first card scheme.</li>
+<li>Offline card approval.</li>
+<li>Offline merchant cash deposit crediting.</li>
+<li>Full retail POS inventory or accounting system.</li>
+<li>Consumer wallet application.</li>
+<li>Loyalty, lending, payroll, remittance, or insurance products.</li>
+<li>Proprietary SoftPOS security stack built fully by Magpie.</li>
+<li>iOS SoftPOS or Tap to Pay on iPhone.</li>
+<li>Cash logistics, vaulting, armored transport, or physical cash insurance.</li>
+<li>Merchant hardware financing.</li>
+<li>Deep merchant ERP integrations.</li>
+<li>Magpie acting as an EMI, remittance company, or cash custodian unless separately licensed.</li>
+</ol>
+<hr />
+<h2>7. Key Assumptions</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WizarPOS device</td>
+  <td>Phase 1 uses one WizarPOS terminal SKU.</td>
+</tr>
+<tr>
+  <td>Acquirer</td>
+  <td>USSC is the primary acquirer for QR Ph and Visa/card acceptance.</td>
+</tr>
+<tr>
+  <td>Card scheme</td>
+  <td>Visa is the first card scheme for Phase 1. Other schemes are future scope.</td>
+</tr>
+<tr>
+  <td>QR Ph</td>
+  <td>QR Ph is integrated through USSC.</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit</td>
+  <td>Magpie provides technology, expected cash ledger, deposit reference generation, reconciliation, and collection partner integration. Physical cash custody remains with the merchant until deposited at a collection partner.</td>
+</tr>
+<tr>
+  <td>Cash collection partners</td>
+  <td>USSC is first priority. 7-Eleven and Palawan are target collection partners after commercial, operational, settlement, and technical access are confirmed.</td>
+</tr>
+<tr>
+  <td>SoftPOS</td>
+  <td>SoftPOS will use a third-party SDK or platform that already supports required compliance and certification paths.</td>
+</tr>
+<tr>
+  <td>White-labeling</td>
+  <td>White-labeling is configuration-driven, not separate custom builds per brand.</td>
+</tr>
+<tr>
+  <td>Certification</td>
+  <td>WizarPOS terminal app certification and SoftPOS certification are separate workstreams.</td>
+</tr>
+<tr>
+  <td>Terminal management</td>
+  <td>WizarPOS terminal management uses WizarPOS tooling where available, with Magpie backend integration or operational alignment.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Product Modules</h2>
+<h2>8.1 WizarPOS White-label POS App</h2>
+<p>The WizarPOS app is the primary acceptance application installed on WizarPOS Android POS devices.</p>
+<h3>Core Features</h3>
+<ul>
+<li>Merchant activation</li>
+<li>Terminal activation</li>
+<li>Cashier login or terminal mode</li>
+<li>QR Ph acceptance</li>
+<li>Credit card acceptance</li>
+<li>Cash sale recording</li>
+<li>Merchant cash deposit reference generation</li>
+<li>Receipt printing</li>
+<li>Duplicate receipt printing</li>
+<li>Transaction inquiry</li>
+<li>Voids and refunds, where supported</li>
+<li>End-of-day report</li>
+<li>Cash drawer open and close</li>
+<li>Cash over/short reporting</li>
+<li>White-label branding</li>
+<li>Remote configuration</li>
+<li>Device heartbeat</li>
+<li>Secure diagnostics and logs</li>
+</ul>
+<h2>8.2 SoftPOS Mobile App</h2>
+<p>The SoftPOS app enables approved merchants to accept contactless card payments using Android NFC mobile phones.</p>
+<h3>Core Features</h3>
+<ul>
+<li>Merchant login</li>
+<li>User authentication</li>
+<li>Mobile device binding</li>
+<li>Device eligibility check</li>
+<li>Root, emulator, tamper, and unsupported device blocking</li>
+<li>Contactless card acceptance</li>
+<li>Transaction status</li>
+<li>Digital receipt</li>
+<li>QR Ph module, if enabled</li>
+<li>Cash recording module, if enabled</li>
+<li>Remote disable</li>
+<li>App version enforcement</li>
+<li>White-label skin</li>
+<li>Support diagnostics</li>
+</ul>
+<h3>Recommended Approach</h3>
+<p>Magpie should not build its own SoftPOS security stack from scratch in Phase 1. The recommended path is to integrate a third-party SoftPOS SDK or platform that already supports the required compliance, security, and certification model.</p>
+<h2>8.3 Cash Acceptance and Merchant Cash Deposit Module</h2>
+<p>Cash handling in this product has two related but distinct flows:</p>
+<ol>
+<li><strong>Cash sale:</strong> A merchant receives cash from a customer for goods or services and records that cash payment in the POS.</li>
+<li><strong>Merchant cash deposit:</strong> At a defined schedule, the merchant goes to an approved collection partner such as USSC, 7-Eleven, or Palawan Pawnshop to deposit the accumulated cash. The collection partner notifies Magpie that the cash was deposited.</li>
+</ol>
+<p>This is not a customer wallet merchant cash deposit flow in Phase 1. The primary Phase 1 cash flow is <strong>merchant cash collection and deposit reconciliation</strong>.</p>
+<p>The cash ledger must track:</p>
+<ul>
+<li>Cash sales recorded in the POS</li>
+<li>Expected cash balance per merchant, branch, terminal, and cashier</li>
+<li>Cash deposit references generated by Magpie</li>
+<li>Cash deposited at collection partners</li>
+<li>Collection partner confirmation events</li>
+<li>Differences between expected cash and deposited cash</li>
+<li>Over/short amounts</li>
+<li>Settlement and reconciliation status</li>
+</ul>
+<h2>8.4 Cash Collection Partner Network</h2>
+<p>The cash collection network enables merchants to deposit accumulated cash through:</p>
+<ul>
+<li>USSC branches</li>
+<li>7-Eleven locations</li>
+<li>Palawan Pawnshop or PalawanPay locations</li>
+<li>Future approved collection partners</li>
+</ul>
+<p>Merchant cash deposit transactions may be created in two ways:</p>
+<ol>
+<li><strong>Scheduled merchant deposit:</strong> The merchant closes a cash session in the POS or admin portal, receives a deposit reference or barcode, and deposits the cash at an approved collection partner.</li>
+<li><strong>Partner-confirmed deposit:</strong> The collection partner validates the deposit reference, accepts the physical cash, and sends Magpie a real-time API notification or batch file confirmation that the deposit was completed.</li>
+</ol>
+<h2>8.5 Backend Acceptance Platform</h2>
+<p>The backend is the system of record for:</p>
+<ul>
+<li>Merchants</li>
+<li>Agents</li>
+<li>Branches</li>
+<li>Terminals</li>
+<li>SoftPOS devices</li>
+<li>Users</li>
+<li>Brands</li>
+<li>Transactions</li>
+<li>Cash sessions</li>
+<li>Cash deposit references</li>
+<li>Collection partner deposit confirmations</li>
+<li>Settlement records</li>
+<li>Reconciliation records</li>
+<li>Exception queues</li>
+<li>Audit logs</li>
+</ul>
+<h2>8.6 Admin Portal</h2>
+<p>The admin portal supports operations, finance, compliance, support, merchant management, and device management.</p>
+<h3>Core Portal Modules</h3>
+<table>
+<thead>
+<tr>
+  <th>Module</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Merchant management</td>
+  <td>Create, edit, suspend, and manage merchants and branches.</td>
+</tr>
+<tr>
+  <td>Cash collection partner management</td>
+  <td>Manage collection partner profiles, branches, deposit channels, cut-off times, fees, and settlement rules.</td>
+</tr>
+<tr>
+  <td>Device management</td>
+  <td>Bind, unbind, suspend, activate, and retire WizarPOS and SoftPOS devices.</td>
+</tr>
+<tr>
+  <td>Transaction search</td>
+  <td>Search all transactions by ID, amount, date, merchant, terminal, RRN, auth code, or reference.</td>
+</tr>
+<tr>
+  <td>Cash ledger</td>
+  <td>View cash sales, expected cash, deposit references, collection partner confirmations, deposited cash, actual cash, and over/short.</td>
+</tr>
+<tr>
+  <td>Settlement</td>
+  <td>View settlement files, matched records, unmatched records, and settlement exceptions.</td>
+</tr>
+<tr>
+  <td>Reconciliation</td>
+  <td>Manage card, QR, cash, merchant cash deposit, and partner settlement exceptions.</td>
+</tr>
+<tr>
+  <td>Branding</td>
+  <td>Configure white-label brand profiles.</td>
+</tr>
+<tr>
+  <td>User administration</td>
+  <td>Manage roles, permissions, and access.</td>
+</tr>
+<tr>
+  <td>Audit logs</td>
+  <td>View all sensitive user, merchant, device, and configuration changes.</td>
+</tr>
+</tbody>
+</table>
+<h2>8.7 Terminal and Device Management</h2>
+<p>The platform must manage both:</p>
+<ol>
+<li><strong>Dedicated WizarPOS terminals</strong></li>
+<li><strong>Mobile phones used as SoftPOS devices</strong></li>
+</ol>
+<h3>WizarPOS Terminal Management</h3>
+<p>Required capabilities:</p>
+<ul>
+<li>Terminal inventory</li>
+<li>Serial number registration</li>
+<li>Merchant assignment</li>
+<li>Terminal activation</li>
+<li>App version tracking</li>
+<li>Firmware version tracking</li>
+<li>Remote configuration</li>
+<li>App update management</li>
+<li>Device heartbeat</li>
+<li>Remote disable</li>
+<li>Lost or stolen terminal handling</li>
+<li>Rollback process</li>
+<li>Pilot and production grouping</li>
+</ul>
+<h3>SoftPOS Device Management</h3>
+<p>Required capabilities:</p>
+<ul>
+<li>Mobile device registration</li>
+<li>Merchant and user binding</li>
+<li>Device eligibility checks</li>
+<li>OS version and security patch checks</li>
+<li>Root and tamper detection</li>
+<li>App integrity checks</li>
+<li>Attestation status</li>
+<li>App version enforcement</li>
+<li>Remote disable</li>
+<li>Device unbinding</li>
+<li>Device risk status</li>
+</ul>
+<hr />
+<h1>9. User Personas</h1>
+<table>
+<thead>
+<tr>
+  <th>Persona</th>
+  <th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cashier</td>
+  <td>Accept QR, card, and cash payments quickly and print receipts.</td>
+</tr>
+<tr>
+  <td>Merchant cashier</td>
+  <td>Record cash payments in the POS, close cash sessions, and prepare cash for scheduled deposit.</td>
+</tr>
+<tr>
+  <td>Store supervisor</td>
+  <td>Approve voids, refunds, merchant cash deposit exceptions, and daily cash close.</td>
+</tr>
+<tr>
+  <td>Merchant owner</td>
+  <td>View sales, cash totals, settlements, terminal status, and reconciliation.</td>
+</tr>
+<tr>
+  <td>White-label partner</td>
+  <td>Launch a branded payment application without building infrastructure.</td>
+</tr>
+<tr>
+  <td>Magpie operations</td>
+  <td>Onboard merchants, bind devices, monitor transactions, and resolve issues.</td>
+</tr>
+<tr>
+  <td>Magpie finance</td>
+  <td>Reconcile QR, card, cash sales, merchant cash deposits, collection partner confirmations, and merchant payout data.</td>
+</tr>
+<tr>
+  <td>Magpie compliance</td>
+  <td>Monitor merchant cash deposit limits, suspicious activity, device risk, and audit trails.</td>
+</tr>
+<tr>
+  <td>Magpie support</td>
+  <td>Diagnose payment, device, receipt, and reconciliation issues.</td>
+</tr>
+<tr>
+  <td>USSC certification team</td>
+  <td>Validate acquiring, QR Ph, card, settlement, and L3 requirements.</td>
+</tr>
+<tr>
+  <td>WizarPOS technical team</td>
+  <td>Support device SDKs, firmware, EMV kernel, TMS, and device diagnostics.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>10. End-to-End Architecture</h1>
+<pre><code class="language-text">Customer
+  |
+  | QR scan / card tap / chip insert / cash tender / merchant cash deposit request
+  v
+Acceptance Device
+  |
+  |-- WizarPOS Android POS Terminal
+  |     - Magpie White-label POS App
+  |     - WizarPOS SDK
+  |     - EMV kernel
+  |     - NFC / ICC / MSR
+  |     - Printer
+  |
+  |-- Android NFC Mobile Phone
+        - Magpie SoftPOS App
+        - SoftPOS SDK
+        - Device attestation
+        - Contactless card acceptance
+  |
+  v
+Magpie Acceptance Platform
+  - Transaction orchestration
+  - QR Ph adapter
+  - Card acquirer adapter
+  - SoftPOS adapter
+  - Cash sale ledger
+  - Merchant cash deposit ledger
+  - Collection partner adapters
+  - Merchant registry
+  - Agent registry
+  - Device registry
+  - White-label config service
+  - Settlement and reconciliation
+  - Admin portal
+  - Monitoring and audit logs
+  |
+  v
+USSC / Acquirer / Cash Partners
+  - QR Ph acquiring
+  - Visa/card acquiring
+  - MID/TID provisioning
+  - Settlement files
+  - Cash deposit validation
+  - Cash deposit confirmation
+  |
+  v
+Payment Networks / Partner Networks
+  - QR Ph / InstaPay ecosystem
+  - Visa network
+  - USSC branches
+  - 7-Eleven
+  - Palawan Pawnshop / PalawanPay
+</code></pre>
+<hr />
+<h1>11. Functional Requirements</h1>
+<h2>11.1 Merchant, Agent, and Branch Onboarding</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ONB-01</td>
+  <td>Create merchant legal entity, store, branch, and terminal records.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-02</td>
+  <td>Support merchant, agent, branch, and white-label partner profiles.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-03</td>
+  <td>Store USSC MID, TID, QR Ph merchant identifiers, settlement account, MCC, city, and receipt details.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-04</td>
+  <td>Store merchant cash deposit partner configuration, fees, limits, cut-off times, and settlement rules.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-05</td>
+  <td>Bind WizarPOS serial number to merchant, branch, and terminal profile.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-06</td>
+  <td>Bind SoftPOS mobile device to merchant user and device profile.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-07</td>
+  <td>Activate terminal using activation code, QR activation, or admin approval.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-08</td>
+  <td>Support suspend, reactivate, transfer, and retire states for merchants, agents, and devices.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-09</td>
+  <td>Maintain full audit trail of onboarding, configuration, and status changes.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>ONB-10</td>
+  <td>Support bulk terminal import and batch assignment.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>ONB-11</td>
+  <td>Support merchant self-service onboarding.</td>
+  <td style="text-align:right">P2</td>
+</tr>
+</tbody>
+</table>
+<h2>11.2 WizarPOS App Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POS-01</td>
+  <td>App must run on the selected WizarPOS Android terminal SKU.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-02</td>
+  <td>App must support amount entry, reference entry, and payment rail selection.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-03</td>
+  <td>App must support QR Ph, card, cash sale, and merchant cash deposit preparation.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-04</td>
+  <td>App must support cashier login or terminal-mode operation.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-05</td>
+  <td>App must support supervisor approval for sensitive actions.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-06</td>
+  <td>App must print customer and merchant receipts.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-07</td>
+  <td>App must support duplicate receipt printing with access control.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-08</td>
+  <td>App must support end-of-day summary by terminal, cashier, branch, and payment rail.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-09</td>
+  <td>App must mask sensitive card, customer, and account data.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-10</td>
+  <td>App must recover from restart, battery loss, and network timeout through backend inquiry.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-11</td>
+  <td>App must support remote configuration updates.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>POS-12</td>
+  <td>App must support English initially and Filipino localization as a future configuration.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.3 QR Ph Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>QR-01</td>
+  <td>Cashier enters amount and selects QR Ph.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-02</td>
+  <td>App requests dynamic QR from Magpie backend or USSC.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-03</td>
+  <td>QR screen shows amount, merchant name, expiry timer, and cancel option.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-04</td>
+  <td>Payment confirmation must come from USSC callback, status inquiry, or verified settlement event.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-05</td>
+  <td>App must handle paid, expired, canceled, failed, and uncertain states.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-06</td>
+  <td>Backend must use idempotency keys and duplicate detection.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-07</td>
+  <td>Receipt must print only after confirmed payment.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-08</td>
+  <td>QR Ph transactions must reconcile against USSC reports.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-09</td>
+  <td>App must support transaction inquiry after network loss.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>QR-10</td>
+  <td>Refund or cancellation must follow USSC rules and API availability.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.4 Card Acceptance on WizarPOS</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CARD-01</td>
+  <td>Cashier enters amount and selects Card.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-02</td>
+  <td>App invokes WizarPOS SDK/payment APIs for card read and EMV processing.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-03</td>
+  <td>App supports Visa chip and contactless transactions in Phase 1.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-04</td>
+  <td>App supports magstripe only if USSC and scheme rules permit.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>CARD-05</td>
+  <td>App supports PIN and CVM handling based on approved kernel and acquirer configuration.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-06</td>
+  <td>Backend or app transmits authorization request to USSC host.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-07</td>
+  <td>App handles approval, decline, timeout, reversal, and duplicate response.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-08</td>
+  <td>App generates reversal or advice when transaction outcome is uncertain.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-09</td>
+  <td>Platform stores only permitted masked card and transaction references.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-10</td>
+  <td>App prints receipts compliant with USSC and scheme requirements.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-11</td>
+  <td>App supports void before settlement.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CARD-12</td>
+  <td>App supports refund after settlement, subject to USSC rules.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>CARD-13</td>
+  <td>Platform architecture supports future schemes through scheme abstraction.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.5 SoftPOS Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SOFT-01</td>
+  <td>SoftPOS app must run on approved Android NFC mobile phones.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-02</td>
+  <td>App must check device eligibility before payment acceptance.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-03</td>
+  <td>App must bind merchant user, merchant account, and mobile device.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-04</td>
+  <td>App must integrate with a compliant third-party SoftPOS SDK/provider.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-05</td>
+  <td>App must support Visa contactless acceptance in Phase 1.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-06</td>
+  <td>App must support QR Ph as an optional module if enabled.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>SOFT-07</td>
+  <td>App must support cash recording as an optional module if enabled.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>SOFT-08</td>
+  <td>App must block rooted, tampered, emulator, unsupported, or high-risk devices.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-09</td>
+  <td>App must enforce app version, OS version, and security policy.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-10</td>
+  <td>App must support digital receipt by SMS, email, QR, or share link.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-11</td>
+  <td>App must support remote disable and device unbinding.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>SOFT-12</td>
+  <td>App must support geolocation policy if required.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+<tr>
+  <td>SOFT-13</td>
+  <td>SoftPOS certification evidence must be managed separately from WizarPOS L3 evidence.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+</tbody>
+</table>
+<h2>11.6 Cash Sale Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CASH-01</td>
+  <td>Cashier selects Cash Sale and enters amount.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-02</td>
+  <td>App calculates amount tendered and change due.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-03</td>
+  <td>App records cash sale in backend transaction ledger.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-04</td>
+  <td>App prints receipt after cashier confirms cash received.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-05</td>
+  <td>App supports cashier cash drawer session open and close.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-06</td>
+  <td>App supports daily cash count, expected cash, actual cash, over/short, and supervisor signoff.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-07</td>
+  <td>Cash sale must not trigger acquirer authorization or QR confirmation.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-08</td>
+  <td>Cash sales must be included in merchant reports but excluded from acquirer settlement.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-09</td>
+  <td>Cash sale void must be supervisor-controlled and fully audited.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>CASH-10</td>
+  <td>Offline cash sale recording may be allowed with risk controls and later sync.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.7 Merchant Cash Deposit Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>DEP-01</td>
+  <td>Merchant can close a cash session from the POS or admin portal.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-02</td>
+  <td>Platform calculates expected cash balance from recorded cash sales, voids, refunds, and adjustments.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-03</td>
+  <td>Merchant can create a cash deposit instruction for a selected collection partner.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-04</td>
+  <td>Platform generates a unique deposit reference number, barcode, or QR code for the merchant deposit.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-05</td>
+  <td>Deposit reference must include merchant, branch, expected amount, expiry, collection partner, and validation rules.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-06</td>
+  <td>Merchant presents the deposit reference at USSC, 7-Eleven, Palawan, or another approved collection partner.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-07</td>
+  <td>Collection partner validates the deposit reference before accepting cash.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-08</td>
+  <td>Collection partner accepts the physical cash and sends Magpie a deposit confirmation through API callback, webhook, secure file, or batch report.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-09</td>
+  <td>Magpie updates the deposit status to deposited only after receiving a valid partner confirmation.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-10</td>
+  <td>Platform reconciles the confirmed deposit amount against the expected cash amount.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-11</td>
+  <td>Platform must support partial deposit, exact deposit, excess deposit, and short deposit handling based on partner rules.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-12</td>
+  <td>Platform must support expired, canceled, pending, deposited, partially deposited, over-deposited, short-deposited, and exception states.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-13</td>
+  <td>Duplicate partner confirmations must not create duplicate deposits.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-14</td>
+  <td>Partner fees, collection charges, and commissions must be configurable.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-15</td>
+  <td>Merchant and Magpie finance users must be able to view deposit confirmation, reference number, partner branch, timestamp, and reconciliation status.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-16</td>
+  <td>Failed, delayed, mismatched, or missing deposit confirmations must enter an exception queue.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>DEP-17</td>
+  <td>Merchant cash deposit schedules must be configurable by merchant, branch, brand, or partner.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.8 Collection Partner Integration Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>COL-01</td>
+  <td>Backend can create deposit references or barcodes for merchant cash deposits.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-02</td>
+  <td>Collection partner can validate a deposit reference before accepting cash.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-03</td>
+  <td>Collection partner can reject invalid, expired, canceled, duplicate, or already-paid deposit references.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-04</td>
+  <td>Collection partner confirmation must update Magpie deposit status.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-05</td>
+  <td>Real-time API/webhook confirmation is preferred; secure batch confirmation must be supported if partner does not provide real-time API.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-06</td>
+  <td>Partner confirmation must include deposit reference, merchant identifier, amount received, partner branch/location, timestamp, partner transaction ID, and status.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-07</td>
+  <td>Partner settlement files must reconcile against Magpie's merchant cash deposit ledger.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-08</td>
+  <td>Duplicate partner confirmations must be idempotently ignored or linked to the original deposit confirmation.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-09</td>
+  <td>Partner fees and commissions must be configurable by partner and merchant program.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-10</td>
+  <td>USSC cash collection integration is first priority.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>COL-11</td>
+  <td>7-Eleven and Palawan integrations are Phase 1 target collection integrations subject to signed technical access.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.9 White-label Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WL-01</td>
+  <td>Support configurable brand name, logo, color palette, splash screen, and app text.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-02</td>
+  <td>Receipt header, footer, and support details must be configurable by brand and merchant.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-03</td>
+  <td>Feature flags must control QR, card, cash, merchant cash deposit, SoftPOS, refunds, and supervisor approval.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-04</td>
+  <td>Brand configuration must be signed, versioned, and remotely managed.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-05</td>
+  <td>Brand changes must not alter certified payment logic.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-06</td>
+  <td>One app binary should support multiple brands where certification permits.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>WL-07</td>
+  <td>Per-brand APKs require change request and certification impact assessment.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<h2>11.10 Terminal and Device Management Requirements</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Requirement</th>
+  <th style="text-align:right">Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TMS-01</td>
+  <td>Maintain inventory by serial number, model, firmware, app version, merchant assignment, and status.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-02</td>
+  <td>Deploy app updates to pilot, UAT, production, and rollback groups.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-03</td>
+  <td>Force critical app updates and block outdated app versions.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-04</td>
+  <td>Push remote configuration by merchant, brand, terminal group, or partner.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-05</td>
+  <td>View online/offline heartbeat, last transaction, firmware, and error state.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-06</td>
+  <td>Remotely deactivate lost, stolen, compromised, or retired devices.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-07</td>
+  <td>Support app rollback procedure.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-08</td>
+  <td>Integrate or operationally align with WizarPOS WizarView or equivalent TMS.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-09</td>
+  <td>Manage SoftPOS device eligibility, attestation, OS version, app version, and risk status.</td>
+  <td style="text-align:right">P0</td>
+</tr>
+<tr>
+  <td>TMS-10</td>
+  <td>Support remote log upload with sensitive-data redaction.</td>
+  <td style="text-align:right">P1</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>12. Transaction State Model</h1>
+<h2>12.1 Common Transaction States</h2>
+<pre><code class="language-text">CREATED
+PAYMENT_METHOD_SELECTED
+PENDING_CUSTOMER_ACTION
+PENDING_PARTNER_CONFIRMATION
+AUTHORIZING
+APPROVED
+DECLINED
+CANCELED
+EXPIRED
+REVERSAL_PENDING
+REVERSED
+VOID_PENDING
+VOIDED
+REFUND_PENDING
+REFUNDED
+SETTLEMENT_PENDING
+SETTLED
+RECONCILED
+EXCEPTION
+</code></pre>
+<h2>12.2 Cash-specific States</h2>
+<pre><code class="language-text">CASH_SESSION_OPEN
+CASH_RECEIVED
+CASH_POSTING_PENDING
+CASH_POSTED
+CASH_DROP_PENDING
+CASH_DROPPED
+CASH_SETTLEMENT_PENDING
+CASH_SETTLED
+CASH_OVER_SHORT
+</code></pre>
+<h2>12.3 State Rules</h2>
+<ol>
+<li>Every transaction must have a unique Magpie transaction ID.</li>
+<li>Every external call must have an idempotency key.</li>
+<li>Every authorization, posting, confirmation, reversal, void, refund, and settlement event must be auditable.</li>
+<li>Receipts must not create financial state. Receipts only reflect transaction state.</li>
+<li>Merchant cash deposit must not be treated as completed until the responsible collection partner confirms that the cash deposit was received, unless contractually agreed otherwise.</li>
+<li>Uncertain card outcomes must trigger inquiry or reversal.</li>
+<li>Uncertain QR or merchant cash deposit outcomes must trigger status inquiry, reconciliation, or exception handling.</li>
+<li>Duplicate callbacks, duplicate files, retries, or app restarts must not create duplicate approved transactions.</li>
+<li>Merchant cash deposits with cash accepted by a partner but not confirmed to Magpie must enter a priority exception queue.</li>
+<li>Expected cash, deposited cash, and remaining merchant cash liability must be tracked by merchant, branch, terminal, cashier, collection partner, and day.</li>
+</ol>
+<hr />
+<h1>13. Reporting and Reconciliation</h1>
+<table>
+<thead>
+<tr>
+  <th>Report</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Transaction report</td>
+  <td>All transactions by rail, merchant, branch, terminal, cashier, status, amount, and reference.</td>
+</tr>
+<tr>
+  <td>Card settlement report</td>
+  <td>Card transactions matched against USSC/acquirer settlement records.</td>
+</tr>
+<tr>
+  <td>QR Ph settlement report</td>
+  <td>QR Ph transactions matched against USSC records.</td>
+</tr>
+<tr>
+  <td>Cash sales report</td>
+  <td>Merchant cash sales by cashier, session, branch, and day.</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit report</td>
+  <td>Deposit references, expected amounts, confirmed deposits, partner branch/location, partner transaction ID, fees, and status.</td>
+</tr>
+<tr>
+  <td>Cash close report</td>
+  <td>Expected cash, actual cash, over/short, and supervisor signoff.</td>
+</tr>
+<tr>
+  <td>Cash deposit report</td>
+  <td>Deposits made at USSC, 7-Eleven, Palawan, or other partner locations and matched to merchant cash obligations.</td>
+</tr>
+<tr>
+  <td>Partner settlement report</td>
+  <td>Collection partner deposit confirmations and settlement amounts by partner.</td>
+</tr>
+<tr>
+  <td>Exception report</td>
+  <td>Unmatched, duplicate-risk, timeout, reversal-pending, missing deposit confirmation, deposit amount mismatch, paid-but-no-receipt, and over/short.</td>
+</tr>
+<tr>
+  <td>Terminal report</td>
+  <td>Device status, firmware, app version, heartbeat, merchant assignment, and activation date.</td>
+</tr>
+<tr>
+  <td>White-label report</td>
+  <td>Volume, revenue, device count, and transaction mix by brand.</td>
+</tr>
+<tr>
+  <td>Finance export</td>
+  <td>CSV, XLSX, or API export for accounting and settlement operations.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>14. Non-functional Requirements</h1>
+<h2>14.1 Security</h2>
+<ul>
+<li>Do not store full PAN, CVV, PIN block, sensitive authentication data, or track data in Magpie systems.</li>
+<li>Mask PAN and sensitive customer identifiers in UI, receipts, exports, and logs.</li>
+<li>Encrypt all network traffic using TLS.</li>
+<li>Encrypt sensitive data at rest.</li>
+<li>Redact payment and identity data from logs.</li>
+<li>Enforce MFA for admin users.</li>
+<li>Enforce RBAC and least privilege.</li>
+<li>Maintain immutable or tamper-evident audit logs.</li>
+<li>Separate production, UAT, staging, and development environments.</li>
+<li>Conduct external penetration testing before pilot.</li>
+<li>Maintain key compromise and incident response procedures.</li>
+<li>Use PCI-compliant controls for card acceptance.</li>
+<li>Use appropriate SoftPOS security and compliance controls for mobile phone acceptance.</li>
+<li>Use secure app signing and deployment controls.</li>
+<li>Support remote disable for compromised devices.</li>
+</ul>
+<h2>14.2 Availability and Resilience</h2>
+<table>
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th style="text-align:right">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Backend production availability</td>
+  <td style="text-align:right">99.9% at launch</td>
+</tr>
+<tr>
+  <td>Scale target availability</td>
+  <td style="text-align:right">99.95%</td>
+</tr>
+<tr>
+  <td>Recovery point objective</td>
+  <td style="text-align:right">≤ 15 minutes</td>
+</tr>
+<tr>
+  <td>Recovery time objective</td>
+  <td style="text-align:right">≤ 4 hours at launch</td>
+</tr>
+<tr>
+  <td>Transaction idempotency</td>
+  <td style="text-align:right">Required</td>
+</tr>
+<tr>
+  <td>Retry and queueing</td>
+  <td style="text-align:right">Required for callbacks, partner confirmations, and settlement file processing</td>
+</tr>
+<tr>
+  <td>Graceful degradation</td>
+  <td style="text-align:right">Disable affected payment rail if partner or acquirer is unavailable</td>
+</tr>
+<tr>
+  <td>False approvals or false deposit confirmations</td>
+  <td style="text-align:right">Not allowed</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit exception handling</td>
+  <td style="text-align:right">Required before pilot</td>
+</tr>
+</tbody>
+</table>
+<h2>14.3 Performance</h2>
+<table>
+<thead>
+<tr>
+  <th>Flow</th>
+  <th style="text-align:right">Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WizarPOS app launch after boot</td>
+  <td style="text-align:right">&lt; 15 seconds</td>
+</tr>
+<tr>
+  <td>QR amount entry to QR display</td>
+  <td style="text-align:right">p95 &lt; 3 seconds excluding USSC delay</td>
+</tr>
+<tr>
+  <td>WizarPOS card authorization</td>
+  <td style="text-align:right">p95 &lt; 5 seconds excluding issuer/network delay</td>
+</tr>
+<tr>
+  <td>SoftPOS tap to authorization result</td>
+  <td style="text-align:right">p95 &lt; 6 seconds excluding issuer/network delay</td>
+</tr>
+<tr>
+  <td>Cash sale confirmation</td>
+  <td style="text-align:right">p95 &lt; 2 seconds</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit validation</td>
+  <td style="text-align:right">p95 &lt; 4 seconds excluding partner delay</td>
+</tr>
+<tr>
+  <td>Receipt print start after approval</td>
+  <td style="text-align:right">&lt; 2 seconds</td>
+</tr>
+<tr>
+  <td>Admin transaction search</td>
+  <td style="text-align:right">p95 &lt; 2 seconds for indexed queries</td>
+</tr>
+</tbody>
+</table>
+<h2>14.4 Scalability</h2>
+<table>
+<thead>
+<tr>
+  <th>Metric</th>
+  <th style="text-align:right">Launch Target</th>
+  <th style="text-align:right">Scale Design Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WizarPOS terminals</td>
+  <td style="text-align:right">1,000</td>
+  <td style="text-align:right">10,000+</td>
+</tr>
+<tr>
+  <td>SoftPOS devices</td>
+  <td style="text-align:right">1,000</td>
+  <td style="text-align:right">25,000+</td>
+</tr>
+<tr>
+  <td>Merchants, branches, and agents</td>
+  <td style="text-align:right">10,000</td>
+  <td style="text-align:right">100,000+</td>
+</tr>
+<tr>
+  <td>Transactions per month</td>
+  <td style="text-align:right">500,000</td>
+  <td style="text-align:right">10M+</td>
+</tr>
+<tr>
+  <td>White-label brands</td>
+  <td style="text-align:right">5</td>
+  <td style="text-align:right">25+</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit partners</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">10+</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>15. Compliance and Regulatory Requirements</h1>
+<h2>15.1 Merchant Acceptance</h2>
+<p>Magpie must confirm whether its role is one or more of the following:</p>
+<ul>
+<li>Technology service provider</li>
+<li>Payment gateway</li>
+<li>Payment facilitator</li>
+<li>Merchant acquirer</li>
+<li>Merchant payment acceptance provider</li>
+<li>Operator of payment system</li>
+<li>Outsourced service provider to USSC</li>
+<li>Agent network technology provider</li>
+</ul>
+<p>The legal and compliance structure must be confirmed before pilot.</p>
+<h2>15.2 Cash Acceptance and Merchant Cash Deposit</h2>
+<p>Cash sale recording is operationally simpler than merchant cash deposit collection. The Phase 1 model is that the merchant receives cash from customers, records the cash in the POS, and later deposits the accumulated cash at a collection partner. Magpie must integrate with the collection partner so Magpie receives a notification or settlement file confirming that the merchant deposit was completed.</p>
+<p>Before launching merchant cash deposit collection, Magpie must define:</p>
+<ol>
+<li>Who is the regulated principal?</li>
+<li>Who owns the merchant deposit relationship?</li>
+<li>Who holds merchant cash before and after partner deposit?</li>
+<li>Who performs merchant KYB and any required depositor verification?</li>
+<li>Who performs AML monitoring?</li>
+<li>Who sets and monitors transaction limits?</li>
+<li>Who handles suspicious transaction reporting?</li>
+<li>Who is liable for failed, delayed, or mismatched deposit confirmations?</li>
+<li>Who handles customer complaints?</li>
+<li>Who bears agent fraud or cash shortage risk?</li>
+<li>Who reconciles partner settlement?</li>
+<li>When is a merchant cash deposit considered final?</li>
+</ol>
+<h2>15.3 Card and SoftPOS</h2>
+<ul>
+<li>WizarPOS app must pass USSC host testing and L3 certification before production card launch.</li>
+<li>SoftPOS must follow the certification and compliance path required by the SoftPOS provider, acquirer, and scheme.</li>
+<li>PCI scope must be reviewed with a qualified advisor.</li>
+<li>Magpie should avoid storing sensitive cardholder data.</li>
+<li>Device compromise monitoring must be part of SoftPOS operations.</li>
+</ul>
+<hr />
+<h1>16. Certification and Testing Plan</h1>
+<h2>16.1 Certification Workstreams</h2>
+<table>
+<thead>
+<tr>
+  <th>Workstream</th>
+  <th>Owner</th>
+  <th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>WizarPOS SDK/device validation</td>
+  <td>Magpie + WizarPOS</td>
+  <td>Confirm SDK, firmware, printer, card reader, NFC, and TMS behavior.</td>
+</tr>
+<tr>
+  <td>QR Ph UAT</td>
+  <td>Magpie + USSC</td>
+  <td>QR Ph payment and settlement test signoff.</td>
+</tr>
+<tr>
+  <td>USSC card host UAT</td>
+  <td>Magpie + USSC</td>
+  <td>Authorization, reversal, void, refund, settlement, and receipt validation.</td>
+</tr>
+<tr>
+  <td>WizarPOS Visa L3</td>
+  <td>USSC + Magpie + WizarPOS</td>
+  <td>L3 test execution, logs, reports, and approval.</td>
+</tr>
+<tr>
+  <td>SoftPOS certification</td>
+  <td>Magpie + SoftPOS provider + USSC</td>
+  <td>SDK validation, device matrix, acquirer testing, and scheme readiness.</td>
+</tr>
+<tr>
+  <td>Collection partner UAT</td>
+  <td>Magpie + USSC / 7-Eleven / Palawan</td>
+  <td>Deposit reference, partner validation, deposit confirmation, settlement, and exception testing.</td>
+</tr>
+<tr>
+  <td>Security testing</td>
+  <td>Magpie + external tester</td>
+  <td>Penetration test and remediation evidence.</td>
+</tr>
+<tr>
+  <td>PCI and compliance scoping</td>
+  <td>Magpie + advisor</td>
+  <td>Responsibility matrix and scope statement.</td>
+</tr>
+<tr>
+  <td>Pilot readiness</td>
+  <td>Magpie + USSC + WizarPOS + partners</td>
+  <td>Launch checklist, support plan, and rollback plan.</td>
+</tr>
+</tbody>
+</table>
+<h2>16.2 WizarPOS L3 Expected Scope</h2>
+<p>Expected L3 test coverage includes:</p>
+<ul>
+<li>Contact chip sale approved</li>
+<li>Contact chip sale declined</li>
+<li>Contactless sale approved</li>
+<li>Contactless sale declined</li>
+<li>CVM paths according to approved configuration</li>
+<li>Timeout and reversal</li>
+<li>Void before settlement</li>
+<li>Refund, if supported</li>
+<li>Receipt validation</li>
+<li>AID and CAPK configuration</li>
+<li>Terminal risk parameters</li>
+<li>Host response mapping</li>
+<li>Batch or settlement behavior, if applicable</li>
+<li>Firmware and app version baseline</li>
+<li>Final test evidence package</li>
+</ul>
+<h2>16.3 SoftPOS Expected Certification Scope</h2>
+<p>Expected SoftPOS validation includes:</p>
+<ul>
+<li>Android device eligibility matrix</li>
+<li>NFC/contactless acceptance</li>
+<li>SDK integration</li>
+<li>Device attestation</li>
+<li>Root, tamper, and emulator blocking</li>
+<li>App integrity monitoring</li>
+<li>Contactless transaction test set</li>
+<li>Acquirer host messages</li>
+<li>Receipt and transaction status</li>
+<li>Production monitoring</li>
+<li>Remote disable process</li>
+<li>Scheme or acquirer pilot approval</li>
+</ul>
+<h2>16.4 Merchant Cash Deposit UAT Scope</h2>
+<p>Merchant cash deposit UAT must cover:</p>
+<ul>
+<li>Reference generation</li>
+<li>Reference expiry</li>
+<li>Reference validation</li>
+<li>Exact amount and variable amount rules</li>
+<li>Fee calculation</li>
+<li>Partner cash deposit confirmation</li>
+<li>Duplicate confirmation handling</li>
+<li>Cancellation before payment</li>
+<li>Failed posting after cash accepted</li>
+<li>Settlement file matching</li>
+<li>Partner cut-off logic</li>
+<li>Merchant deposit receipt</li>
+<li>Merchant cash close</li>
+<li>Cash over/short</li>
+<li>Exception handling</li>
+<li>Reversal or correction process</li>
+</ul>
+<hr />
+<h1>17. Timeline</h1>
+<h2>17.1 Recommended Phase 1 Timeline: 44 Weeks</h2>
+<table>
+<thead>
+<tr>
+  <th>Phase</th>
+  <th style="text-align:right">Weeks</th>
+  <th>Deliverables</th>
+  <th>Exit Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0. Mobilization</td>
+  <td style="text-align:right">0–3</td>
+  <td>Contracts, NDAs, governance, funding approval, regulatory assessment, device procurement</td>
+  <td>Access to WizarPOS, USSC, SoftPOS provider, and cash partner discussions started</td>
+</tr>
+<tr>
+  <td>1. Discovery and solution design</td>
+  <td style="text-align:right">2–6</td>
+  <td>Final PRD, BRD, architecture, certification plan, regulatory responsibility matrix</td>
+  <td>Scope and architecture signed off</td>
+</tr>
+<tr>
+  <td>2. Technical PoC</td>
+  <td style="text-align:right">4–10</td>
+  <td>WizarPOS SDK PoC, USSC QR/card sandbox PoC, SoftPOS SDK PoC, merchant cash deposit reference PoC</td>
+  <td>End-to-end test transaction in each critical rail or simulator</td>
+</tr>
+<tr>
+  <td>3. Core backend build</td>
+  <td style="text-align:right">8–20</td>
+  <td>Transaction engine, merchant/device registry, QR/card adapters, cash ledger, reconciliation foundation</td>
+  <td>Backend alpha complete</td>
+</tr>
+<tr>
+  <td>4. WizarPOS app build</td>
+  <td style="text-align:right">8–22</td>
+  <td>QR, card, cash sale, merchant cash deposit, receipts, daily close, remote config</td>
+  <td>POS app feature-complete</td>
+</tr>
+<tr>
+  <td>5. White-label, portal, TMS</td>
+  <td style="text-align:right">12–26</td>
+  <td>Brand config, admin portal, terminal management, device status, reporting</td>
+  <td>Operational UAT ready</td>
+</tr>
+<tr>
+  <td>6. Cash partner integrations</td>
+  <td style="text-align:right">14–30</td>
+  <td>USSC merchant cash deposit/cash-drop, 7-Eleven adapter, Palawan adapter or file/API bridge</td>
+  <td>Partner UAT ready</td>
+</tr>
+<tr>
+  <td>7. SoftPOS app build</td>
+  <td style="text-align:right">12–30</td>
+  <td>Android SoftPOS app, SDK integration, device binding, receipts, remote disable</td>
+  <td>SoftPOS certification candidate</td>
+</tr>
+<tr>
+  <td>8. SIT and hardening</td>
+  <td style="text-align:right">24–32</td>
+  <td>Integrated testing, security fixes, reconciliation, exception handling</td>
+  <td>No open P0/P1 defects</td>
+</tr>
+<tr>
+  <td>9. USSC QR/card UAT and WizarPOS L3</td>
+  <td style="text-align:right">28–36</td>
+  <td>QR/card UAT, L3 execution, logs, remediation</td>
+  <td>USSC/acquirer approval</td>
+</tr>
+<tr>
+  <td>10. SoftPOS certification and UAT</td>
+  <td style="text-align:right">30–40</td>
+  <td>Provider validation, acquirer testing, device matrix, scheme readiness</td>
+  <td>SoftPOS pilot approval</td>
+</tr>
+<tr>
+  <td>11. Cash partner UAT</td>
+  <td style="text-align:right">30–38</td>
+  <td>Merchant cash deposit validation, confirmation, settlement, exception tests</td>
+  <td>Partner signoff</td>
+</tr>
+<tr>
+  <td>12. Pilot</td>
+  <td style="text-align:right">38–42</td>
+  <td>20–50 WizarPOS terminals, 50–100 SoftPOS users, selected merchant cash deposit points</td>
+  <td>Pilot KPIs met</td>
+</tr>
+<tr>
+  <td>13. Commercial launch wave 1</td>
+  <td style="text-align:right">43–44</td>
+  <td>Production rollout, support handover, launch report</td>
+  <td>Commercial go-live approved</td>
+</tr>
+</tbody>
+</table>
+<h2>17.2 Practical Launch Waves</h2>
+<table>
+<thead>
+<tr>
+  <th>Wave</th>
+  <th style="text-align:right">Timing</th>
+  <th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Wave 1</td>
+  <td style="text-align:right">Weeks 30–34</td>
+  <td>WizarPOS QR Ph, cash sale, white-label app, TMS, admin portal pilot</td>
+</tr>
+<tr>
+  <td>Wave 2</td>
+  <td style="text-align:right">Weeks 34–38</td>
+  <td>WizarPOS Visa/card acceptance after L3 and USSC signoff</td>
+</tr>
+<tr>
+  <td>Wave 3</td>
+  <td style="text-align:right">Weeks 38–42</td>
+  <td>USSC merchant cash deposit/cash-drop and first external cash partner pilot</td>
+</tr>
+<tr>
+  <td>Wave 4</td>
+  <td style="text-align:right">Weeks 40–44</td>
+  <td>SoftPOS pilot and controlled commercial rollout</td>
+</tr>
+</tbody>
+</table>
+<h2>17.3 Critical Path</h2>
+<pre><code class="language-text">USSC specs
+  + WizarPOS SDK access
+  + SoftPOS provider selection
+  + cash partner agreements
+    ↓
+Integrated backend, WizarPOS app, SoftPOS app, and cash ledger
+    ↓
+Certification freeze
+    ↓
+USSC UAT, WizarPOS L3, SoftPOS validation, cash partner UAT
+    ↓
+Pilot
+    ↓
+Commercial launch
+</code></pre>
+<hr />
+<h1>18. Cost Estimate</h1>
+<h2>18.1 Recommended Funding Ask</h2>
+<p><strong>Recommended Phase 1 budget:</strong> <strong>USD 1.85M</strong></p>
+<p>For planning purposes, using an assumed FX rate of <strong>PHP 60 = USD 1</strong>, this is approximately:</p>
+<p><strong>PHP 111.0M</strong></p>
+<p>Actual PHP funding should be adjusted based on the approved FX rate at the time of funding.</p>
+<h2>18.2 Budget Breakdown</h2>
+<table>
+<thead>
+<tr>
+  <th>Cost Category</th>
+  <th style="text-align:right">USD Estimate</th>
+  <th style="text-align:right">PHP Estimate at 60:1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Product, program management, and solution architecture</td>
+  <td style="text-align:right">140,000</td>
+  <td style="text-align:right">8.4M</td>
+</tr>
+<tr>
+  <td>WizarPOS app: QR, card, cash sale, merchant cash deposit</td>
+  <td style="text-align:right">150,000</td>
+  <td style="text-align:right">9.0M</td>
+</tr>
+<tr>
+  <td>Android SoftPOS app using certified SDK/provider</td>
+  <td style="text-align:right">200,000</td>
+  <td style="text-align:right">12.0M</td>
+</tr>
+<tr>
+  <td>Backend payment orchestration, cash ledger, and reconciliation</td>
+  <td style="text-align:right">260,000</td>
+  <td style="text-align:right">15.6M</td>
+</tr>
+<tr>
+  <td>Cash partner adapters: USSC, 7-Eleven, Palawan target integrations</td>
+  <td style="text-align:right">210,000</td>
+  <td style="text-align:right">12.6M</td>
+</tr>
+<tr>
+  <td>White-label config, admin portal, and TMS/device management</td>
+  <td style="text-align:right">140,000</td>
+  <td style="text-align:right">8.4M</td>
+</tr>
+<tr>
+  <td>QA automation and certification engineering</td>
+  <td style="text-align:right">130,000</td>
+  <td style="text-align:right">7.8M</td>
+</tr>
+<tr>
+  <td>DevOps, SRE, and security engineering</td>
+  <td style="text-align:right">80,000</td>
+  <td style="text-align:right">4.8M</td>
+</tr>
+<tr>
+  <td>External certification, test tools, L3, and SoftPOS provider onboarding</td>
+  <td style="text-align:right">150,000</td>
+  <td style="text-align:right">9.0M</td>
+</tr>
+<tr>
+  <td>PCI, regulatory, legal, AML, and compliance advisory</td>
+  <td style="text-align:right">90,000</td>
+  <td style="text-align:right">5.4M</td>
+</tr>
+<tr>
+  <td>Devices, phones, SIMs, cloud, pilot, and training</td>
+  <td style="text-align:right">80,000</td>
+  <td style="text-align:right">4.8M</td>
+</tr>
+<tr>
+  <td><strong>Subtotal</strong></td>
+  <td style="text-align:right"><strong>1,630,000</strong></td>
+  <td style="text-align:right"><strong>97.8M</strong></td>
+</tr>
+<tr>
+  <td>Contingency</td>
+  <td style="text-align:right"><strong>220,000</strong></td>
+  <td style="text-align:right"><strong>13.2M</strong></td>
+</tr>
+<tr>
+  <td><strong>Total Recommended Ask</strong></td>
+  <td style="text-align:right"><strong>1,850,000</strong></td>
+  <td style="text-align:right"><strong>111.0M</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>18.3 Budget Scenarios</h2>
+<table>
+<thead>
+<tr>
+  <th>Scenario</th>
+  <th>Scope</th>
+  <th style="text-align:right">USD Estimate</th>
+  <th style="text-align:right">PHP Estimate at 60:1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>POS-first lean MVP</td>
+  <td>WizarPOS QR/card/cash sale, USSC only, no SoftPOS, no 7-Eleven/Palawan production integration</td>
+  <td style="text-align:right">850k–950k</td>
+  <td style="text-align:right">51.0M–57.0M</td>
+</tr>
+<tr>
+  <td>Recommended Phase 1</td>
+  <td>WizarPOS, QR, card, cash, SoftPOS via provider, USSC, 7-Eleven, and Palawan target merchant cash deposit integrations</td>
+  <td style="text-align:right">1.85M</td>
+  <td style="text-align:right">111.0M</td>
+</tr>
+<tr>
+  <td>Scale-ready</td>
+  <td>Recommended scope plus deeper automation, stronger MDM, larger device matrix, more compliance budget, and more partner integrations</td>
+  <td style="text-align:right">2.3M–2.8M</td>
+  <td style="text-align:right">138.0M–168.0M</td>
+</tr>
+<tr>
+  <td>Proprietary SoftPOS path</td>
+  <td>Magpie builds and certifies its own SoftPOS security stack</td>
+  <td style="text-align:right">Add 700k–1.5M</td>
+  <td style="text-align:right">Add 42.0M–90.0M</td>
+</tr>
+</tbody>
+</table>
+<h2>18.4 Exclusions</h2>
+<p>The estimate excludes:</p>
+<ul>
+<li>Commercial WizarPOS terminal inventory for resale</li>
+<li>Merchant subsidies</li>
+<li>Cash float</li>
+<li>Cash shortage, fraud, chargeback, or settlement loss reserves</li>
+<li>MDR, scheme fees, acquirer fees, interchange, and partner collection fees</li>
+<li>Per-device or per-transaction SoftPOS provider fees</li>
+<li>Cash logistics, insurance, armored transport, and vaulting</li>
+<li>Regulatory license capital requirements, if applicable</li>
+<li>VAT, withholding tax, and other taxes</li>
+<li>Major custom merchant ERP integrations</li>
+<li>Additional acquirers</li>
+<li>Additional card schemes</li>
+<li>Additional terminal SKUs</li>
+</ul>
+<h2>18.5 Post-launch Monthly Run-rate</h2>
+<table>
+<thead>
+<tr>
+  <th>Cost Area</th>
+  <th style="text-align:right">Monthly USD Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cloud, monitoring, logs, and CI/CD</td>
+  <td style="text-align:right">8k–20k</td>
+</tr>
+<tr>
+  <td>Production support and SRE</td>
+  <td style="text-align:right">20k–45k</td>
+</tr>
+<tr>
+  <td>Payment operations and reconciliation</td>
+  <td style="text-align:right">20k–45k</td>
+</tr>
+<tr>
+  <td>Cash operations and partner settlement</td>
+  <td style="text-align:right">15k–40k</td>
+</tr>
+<tr>
+  <td>Compliance, AML, and security maintenance</td>
+  <td style="text-align:right">8k–20k</td>
+</tr>
+<tr>
+  <td>SoftPOS provider and device monitoring fees</td>
+  <td style="text-align:right">10k–35k</td>
+</tr>
+<tr>
+  <td>Product enhancement and bug fixes</td>
+  <td style="text-align:right">15k–40k</td>
+</tr>
+<tr>
+  <td><strong>Estimated Monthly Run-rate</strong></td>
+  <td style="text-align:right"><strong>96k–245k</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>19. Team Plan</h1>
+<table>
+<thead>
+<tr>
+  <th>Role</th>
+  <th style="text-align:right">Allocation</th>
+  <th style="text-align:right">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Product owner / payment product lead</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Program manager</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Payment solution architect</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Android WizarPOS engineers</td>
+  <td style="text-align:right">2.0 FTE</td>
+  <td style="text-align:right">Build through launch</td>
+</tr>
+<tr>
+  <td>Android SoftPOS engineers</td>
+  <td style="text-align:right">2.0 FTE</td>
+  <td style="text-align:right">Build through launch</td>
+</tr>
+<tr>
+  <td>Backend payment engineers</td>
+  <td style="text-align:right">3.0 FTE</td>
+  <td style="text-align:right">Build through launch</td>
+</tr>
+<tr>
+  <td>Cash ledger / reconciliation engineer</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Weeks 8–38</td>
+</tr>
+<tr>
+  <td>Frontend/admin portal engineer</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Weeks 12–32</td>
+</tr>
+<tr>
+  <td>QA automation engineer</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Weeks 10–44</td>
+</tr>
+<tr>
+  <td>Certification/test engineer</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Weeks 20–42</td>
+</tr>
+<tr>
+  <td>DevOps/SRE engineer</td>
+  <td style="text-align:right">1.0 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Security engineer</td>
+  <td style="text-align:right">0.5 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Compliance/legal coordinator</td>
+  <td style="text-align:right">0.5 FTE</td>
+  <td style="text-align:right">Full program</td>
+</tr>
+<tr>
+  <td>Cash operations lead</td>
+  <td style="text-align:right">0.5–1.0 FTE</td>
+  <td style="text-align:right">Weeks 16–44</td>
+</tr>
+<tr>
+  <td>Support operations lead</td>
+  <td style="text-align:right">0.5–1.0 FTE</td>
+  <td style="text-align:right">Weeks 24–44</td>
+</tr>
+<tr>
+  <td>UX/UI designer</td>
+  <td style="text-align:right">0.5 FTE</td>
+  <td style="text-align:right">Weeks 4–18</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>20. Dependencies</h1>
+<h2>20.1 WizarPOS Dependencies</h2>
+<ul>
+<li>Development terminals</li>
+<li>Final target SKU</li>
+<li>Firmware version</li>
+<li>SDK/API documentation</li>
+<li>EMV kernel configuration support</li>
+<li>Printer API</li>
+<li>ICC, MSR, NFC, PIN, and scanner API support</li>
+<li>TMS or WizarView access</li>
+<li>App signing and deployment process</li>
+<li>Remote key injection process, if applicable</li>
+<li>L3 support engineer</li>
+<li>Device compliance documentation</li>
+</ul>
+<h2>20.2 USSC Dependencies</h2>
+<ul>
+<li>Commercial and acquirer agreement</li>
+<li>QR Ph API specifications</li>
+<li>Card host/API specifications</li>
+<li>Test environment</li>
+<li>Production environment</li>
+<li>Test and production MID/TID provisioning</li>
+<li>Settlement file formats</li>
+<li>Reversal, void, refund, and dispute rules</li>
+<li>QR/card UAT calendar</li>
+<li>Visa L3 ownership and submission process</li>
+<li>Merchant cash deposit or cash-drop integration specs, if USSC is a cash partner</li>
+<li>Production launch approval</li>
+</ul>
+<h2>20.3 Cash Partner Dependencies</h2>
+<p>For 7-Eleven, Palawan, and other partners:</p>
+<ul>
+<li>Commercial agreement</li>
+<li>API or file specifications</li>
+<li>Reference number or barcode rules</li>
+<li>Validation rules</li>
+<li>Confirmation method</li>
+<li>Settlement files</li>
+<li>Fee and commission schedule</li>
+<li>Cut-off times</li>
+<li>Refund and cancellation rules</li>
+<li>Customer support process</li>
+<li>Dispute process</li>
+<li>Compliance responsibility matrix</li>
+</ul>
+<h2>20.4 SoftPOS Provider Dependencies</h2>
+<ul>
+<li>SoftPOS SDK</li>
+<li>Supported Android device list</li>
+<li>Acquirer and scheme certification path</li>
+<li>Test environment</li>
+<li>Transaction APIs</li>
+<li>Attestation and risk service</li>
+<li>Remote disable capability</li>
+<li>Logs and certification evidence</li>
+<li>Production monitoring process</li>
+<li>Commercial pricing</li>
+<li>Per-device and per-transaction fees</li>
+</ul>
+<hr />
+<h1>21. Acceptance Criteria</h1>
+<h2>21.1 Product Acceptance</h2>
+<p>The product is accepted when:</p>
+<ul>
+<li>WizarPOS app can accept QR Ph, Visa/card, cash sale, and merchant cash deposit transactions.</li>
+<li>SoftPOS app can accept Visa/contactless payments on approved Android phones.</li>
+<li>White-label profile can change branding without app rebuild.</li>
+<li>Admin portal supports merchants, agents, devices, transactions, cash ledger, settlement, and exceptions.</li>
+<li>WizarPOS terminals can be activated, configured, updated, suspended, and retired.</li>
+<li>SoftPOS mobile devices can be bound, monitored, blocked, and remotely disabled.</li>
+<li>Cash close and over/short reporting work by cashier, branch, agent, and day.</li>
+<li>Partner merchant cash deposit confirmations reconcile against the Magpie ledger.</li>
+<li>No P0 or P1 defects remain open at launch.</li>
+</ul>
+<h2>21.2 Certification Acceptance</h2>
+<p>Certification is accepted when:</p>
+<ul>
+<li>USSC QR Ph UAT is passed.</li>
+<li>USSC card host UAT is passed.</li>
+<li>WizarPOS Visa L3 is passed and approved for production.</li>
+<li>SoftPOS acquirer and provider validation is completed for approved app/device configuration.</li>
+<li>Cash partner UAT is passed for enabled partners.</li>
+<li>Certification evidence is archived with firmware, app version, SDK version, and configuration baseline.</li>
+</ul>
+<h2>21.3 Security Acceptance</h2>
+<p>Security is accepted when:</p>
+<ul>
+<li>PCI scope is documented.</li>
+<li>SoftPOS responsibility matrix is documented.</li>
+<li>Penetration test is completed.</li>
+<li>No unresolved critical or high security findings remain.</li>
+<li>Admin users use MFA.</li>
+<li>RBAC is enforced.</li>
+<li>Sensitive data is not exposed in logs, analytics, crash reports, or support exports.</li>
+<li>Device compromise and key compromise procedures are documented.</li>
+<li>Remote disable process is tested.</li>
+</ul>
+<h2>21.4 Pilot Acceptance</h2>
+<p>Pilot is accepted when:</p>
+<ul>
+<li>20–50 WizarPOS terminals are deployed.</li>
+<li>50–100 SoftPOS users are enrolled.</li>
+<li>At least 5–10 merchants or agents are live.</li>
+<li>At least 500 successful live transactions are processed across QR, card, cash, and merchant cash deposit, subject to pilot rules.</li>
+<li>Reconciliation match rate is at least 99.5%.</li>
+<li>Cash close variance process is tested.</li>
+<li>No unresolved settlement-impacting defects remain.</li>
+<li>Support team is trained.</li>
+<li>Escalation matrix is active.</li>
+</ul>
+<hr />
+<h1>22. Risks and Mitigations</h1>
+<table>
+<thead>
+<tr>
+  <th>Risk</th>
+  <th>Impact</th>
+  <th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>USSC specs delayed</td>
+  <td>Blocks QR/card build and certification</td>
+  <td>Secure technical workshop and sandbox access before major build spend.</td>
+</tr>
+<tr>
+  <td>Cash partner agreements delayed</td>
+  <td>Delays 7-Eleven and Palawan launch</td>
+  <td>Launch USSC merchant cash deposit first and keep partner adapters modular.</td>
+</tr>
+<tr>
+  <td>SoftPOS certification complexity</td>
+  <td>Delays mobile launch</td>
+  <td>Use a proven SoftPOS SDK/provider instead of building from scratch.</td>
+</tr>
+<tr>
+  <td>Multiple card schemes requested</td>
+  <td>Certification scope expands</td>
+  <td>Visa first; add schemes through funded change requests.</td>
+</tr>
+<tr>
+  <td>Multiple WizarPOS SKUs requested</td>
+  <td>L3 scope expands</td>
+  <td>Freeze one SKU for Phase 1.</td>
+</tr>
+<tr>
+  <td>Firmware or kernel changes during L3</td>
+  <td>Certification regression</td>
+  <td>Freeze firmware and SDK before L3.</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit regulatory ambiguity</td>
+  <td>Launch risk</td>
+  <td>Complete regulatory responsibility matrix before production.</td>
+</tr>
+<tr>
+  <td>Cash leakage or agent fraud</td>
+  <td>Financial loss</td>
+  <td>Use cash limits, supervisor controls, daily close, cash-drop reconciliation, and audit trails.</td>
+</tr>
+<tr>
+  <td>Duplicate merchant cash deposit credits</td>
+  <td>Financial loss and customer issues</td>
+  <td>Use idempotency, partner reference controls, and duplicate confirmation detection.</td>
+</tr>
+<tr>
+  <td>SoftPOS device compromise</td>
+  <td>Card security risk</td>
+  <td>Use attestation, root detection, app integrity checks, and remote disable.</td>
+</tr>
+<tr>
+  <td>White-label custom code</td>
+  <td>QA and certification burden</td>
+  <td>Use server-driven branding and feature flags.</td>
+</tr>
+<tr>
+  <td>Settlement file mismatch</td>
+  <td>Finance and trust risk</td>
+  <td>Build reconciliation early and test before pilot.</td>
+</tr>
+<tr>
+  <td>Poor support readiness</td>
+  <td>Merchant dissatisfaction</td>
+  <td>Prepare support playbooks, dashboards, and escalation matrix before pilot.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>23. Governance</h1>
+<h2>23.1 Steering Committee</h2>
+<p>The steering committee should meet weekly during build and twice weekly during certification and pilot.</p>
+<h3>Members</h3>
+<ul>
+<li>Magpie product owner</li>
+<li>Magpie engineering lead</li>
+<li>Magpie operations lead</li>
+<li>Magpie compliance/risk lead</li>
+<li>USSC acquiring/certification lead</li>
+<li>WizarPOS technical lead</li>
+<li>SoftPOS provider lead</li>
+<li>Cash partner leads as needed</li>
+</ul>
+<h2>23.2 Change Control</h2>
+<p>Formal change request is required for:</p>
+<ul>
+<li>Additional WizarPOS terminal SKU</li>
+<li>Additional acquirer</li>
+<li>Additional card scheme</li>
+<li>Proprietary SoftPOS build</li>
+<li>iOS SoftPOS</li>
+<li>Offline card authorization</li>
+<li>Offline merchant cash deposit crediting</li>
+<li>New cash partner</li>
+<li>New regulated cash product</li>
+<li>App binary change after L3 freeze</li>
+<li>Firmware or kernel change after L3 freeze</li>
+<li>Per-brand custom payment logic</li>
+<li>Storage of additional payment or identity data</li>
+</ul>
+<h2>23.3 Launch Gates</h2>
+<table>
+<thead>
+<tr>
+  <th>Gate</th>
+  <th>Required Approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Scope lock</td>
+  <td>Magpie + USSC + WizarPOS</td>
+</tr>
+<tr>
+  <td>Regulatory model lock</td>
+  <td>Magpie legal/compliance + licensed partners</td>
+</tr>
+<tr>
+  <td>Architecture lock</td>
+  <td>Magpie engineering + security</td>
+</tr>
+<tr>
+  <td>Merchant cash deposit model lock</td>
+  <td>Magpie + USSC/cash partners + compliance</td>
+</tr>
+<tr>
+  <td>L3 readiness</td>
+  <td>Magpie + USSC + WizarPOS</td>
+</tr>
+<tr>
+  <td>SoftPOS readiness</td>
+  <td>Magpie + SoftPOS provider + USSC</td>
+</tr>
+<tr>
+  <td>Pilot go-live</td>
+  <td>Steering committee</td>
+</tr>
+<tr>
+  <td>Commercial launch</td>
+  <td>Steering committee</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>24. Milestone-based Funding Release</h1>
+<table>
+<thead>
+<tr>
+  <th>Milestone</th>
+  <th style="text-align:right">Funding Release</th>
+  <th style="text-align:right">USD Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>M1: Contracts, regulatory matrix, specs, devices, provider selection</td>
+  <td style="text-align:right">10%</td>
+  <td style="text-align:right">185k</td>
+</tr>
+<tr>
+  <td>M2: WizarPOS, USSC, SoftPOS, and merchant cash deposit technical PoCs</td>
+  <td style="text-align:right">20%</td>
+  <td style="text-align:right">370k</td>
+</tr>
+<tr>
+  <td>M3: Feature-complete backend, WizarPOS app, portal, white-label, cash ledger</td>
+  <td style="text-align:right">25%</td>
+  <td style="text-align:right">462.5k</td>
+</tr>
+<tr>
+  <td>M4: SoftPOS app, cash partner adapters, reconciliation, security hardening</td>
+  <td style="text-align:right">20%</td>
+  <td style="text-align:right">370k</td>
+</tr>
+<tr>
+  <td>M5: USSC UAT, WizarPOS L3, SoftPOS validation, cash partner UAT</td>
+  <td style="text-align:right">15%</td>
+  <td style="text-align:right">277.5k</td>
+</tr>
+<tr>
+  <td>M6: Pilot, production launch, support handover</td>
+  <td style="text-align:right">10%</td>
+  <td style="text-align:right">185k</td>
+</tr>
+<tr>
+  <td><strong>Total</strong></td>
+  <td style="text-align:right"><strong>100%</strong></td>
+  <td style="text-align:right"><strong>1.85M</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1>25. Recommended Execution Strategy</h1>
+<p>Magpie should proceed with a 44-week Phase 1 program using the following strategy:</p>
+<ol>
+<li><strong>Use one WizarPOS terminal SKU for Phase 1.</strong></li>
+<li><strong>Launch Visa/card acceptance first through USSC, with architecture ready for future schemes.</strong></li>
+<li><strong>Integrate QR Ph through USSC.</strong></li>
+<li><strong>Build cash sale and merchant cash deposit ledger early, not after pilot.</strong></li>
+<li><strong>Launch USSC merchant cash deposit or cash-drop first before 7-Eleven and Palawan.</strong></li>
+<li><strong>Use a third-party SoftPOS SDK/provider instead of building proprietary SoftPOS security from scratch.</strong></li>
+<li><strong>Keep white-labeling configuration-driven to avoid unnecessary certification impact.</strong></li>
+<li><strong>Freeze firmware, SDK, app version, and payment configuration before L3.</strong></li>
+<li><strong>Complete regulatory role mapping before merchant cash deposit production launch.</strong></li>
+<li><strong>Treat reconciliation, support, and exception handling as core product features, not back-office afterthoughts.</strong></li>
+</ol>
+<hr />
+<h1>26. Final Recommendation</h1>
+<p>Magpie should request funding of <strong>USD 1.85M</strong>, or approximately <strong>PHP 111.0M at a planning FX rate of PHP 60 per USD</strong>, to deliver Phase 1 of the Magpie × WizarPOS × USSC Philippines Acceptance Platform.</p>
+<p>This funding supports the build and launch of:</p>
+<ul>
+<li>WizarPOS white-label POS app</li>
+<li>QR Ph integration</li>
+<li>Visa/card integration</li>
+<li>Cash sale recording</li>
+<li>Merchant cash deposit enablement</li>
+<li>Cash partner integration framework</li>
+<li>SoftPOS mobile app</li>
+<li>Terminal and device management</li>
+<li>Admin portal</li>
+<li>Settlement and reconciliation engine</li>
+<li>L3 certification</li>
+<li>SoftPOS validation</li>
+<li>Security and compliance readiness</li>
+<li>Pilot and commercial launch</li>
+</ul>
+<p>The strongest launch path is to keep Phase 1 focused on <strong>one terminal SKU, one acquirer, one initial card scheme, one SoftPOS provider, and a staged merchant cash deposit rollout</strong>. This reduces certification risk, controls budget, and creates a scalable platform for additional schemes, acquirers, brands, and merchant cash deposit partners after launch.</p>
+</article>
+</div></section>
+
+<footer><div class="wrap">Generated as a single self-contained HTML file from the Magpie × WizarPOS × USSC PRD. Open directly in any modern browser.</div></footer>
+<script>
+const q = document.getElementById('q');
+const p = document.getElementById('priority');
+const a = document.getElementById('area');
+const rows = [...document.querySelectorAll('#reqTable tbody tr')];
+function filterRows(){
+  const needle = q.value.toLowerCase();
+  const pv = p.value;
+  const av = a.value;
+  rows.forEach(row => {
+    const okQ = !needle || row.innerText.toLowerCase().includes(needle);
+    const okP = !pv || row.dataset.priority === pv;
+    const okA = !av || row.dataset.area === av;
+    row.style.display = okQ && okP && okA ? '' : 'none';
+  });
+}
+[q,p,a].forEach(el => el.addEventListener('input', filterRows));
+</script>
+</body>
+</html>
